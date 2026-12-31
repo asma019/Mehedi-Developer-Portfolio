@@ -81,8 +81,8 @@ styles), 404.
   (`company-url`), then POSTs JSON to `/api/contact`. Adapters for Node (`server.mjs`, SMTP via
   nodemailer or Resend), Cloudflare Pages (`functions/api/contact.js`, Resend), Netlify
   (`netlify/functions/contact.js`) and Vercel (`api/contact.js`) share `server/contact-core.mjs`
-  (rate limit 5/hour/IP, validation, JSON responses) and `server/email-template.mjs` (branded HTML +
-  text email, visitor as Reply-To). Success shows a "Thanks - message sent." panel with "Send another
+  (rate limit 5/hour/IP, validation, JSON responses) and `server/email-template.mjs` (site-styled HTML +
+  text email; visitor as Reply-To). Success shows a "Thanks - message sent." panel with "Send another
   message"; server errors show inline and keep the typed message; if `/api/contact` is missing
   (static preview) or unreachable the form falls back to the prefilled `mailto:` panel with a copy
   button. Env: `.env.example` (`SMTP_*`, `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`, `PORT`).
@@ -160,6 +160,21 @@ styles), 404.
   tasks under a 4x CPU / Slow 4G lab run.
 - **Responsive audit:** all 18 pages at 320, 360, 390, 480, 600, 768, 900, 1024, 1180, 1280, 1440 and 1920 px - no
   horizontal overflow, no broken images, no console errors.
+
+## Email template redesign (2027-01)
+
+- **Site-style notification email:** `server/email-template.mjs` now mirrors the website - sky-tinted
+  page background, navy hero with the dot-grid texture (`public/email/dots.png`), blue logo tile
+  (`public/email/mark-blue.png` via `docs/brand/logo-mark-blue.svg`) and wordmark, glass "CONTACT FORM"
+  pill, big "New project enquiry" heading with a blue accent word, sky accent line, white sheet with
+  blue-square eyebrows and rivet hairlines, blue-accented message block, gradient Reply card and the
+  navy footer with wordmark, role and site link. Plain-text version and preheader updated too.
+- **One-click reply:** the previous Cloudflare binding used `reply_to`, which Cloudflare ignores (its
+  Workers API field is `replyTo`, an `{ email, name }` object) - so Reply addressed `no-reply@mehedims.com`.
+  `server/send-email-binding.mjs` now sends `replyTo: { email, name }` and converts `Name <email>` values
+  for `from`/`to` into EmailAddress objects. SMTP uses `replyTo: "Name <email>"`, Resend uses
+  `reply_to: "Name <email>"`. The email also includes a mailto "Reply to {name}" button and shows the
+  visitor's address in the footer. Tests assert `replyTo` on every transport.
 
 ## Open source, CI & deployment (2027-01)
 

@@ -9,7 +9,7 @@ import { handleContact } from "../server/contact-core.mjs";
 import { buildEnquiryEmail } from "../server/email-template.mjs";
 import { sendViaEmailBinding } from "../server/send-email-binding.mjs";
 import { sendViaResend } from "../server/send-resend.mjs";
-import { sendViaSmtp, smtpConfigured } from "../server/send-smtp.mjs";
+import { sendViaSmtp, smtpConfigured, buildSmtpMail } from "../server/send-smtp.mjs";
 import { resolveSender } from "../server/mailer.mjs";
 import worker from "../worker/index.js";
 import * as cloudflarePages from "../functions/api/contact.js";
@@ -30,13 +30,18 @@ const post = (body, headers = {}) =>
     body: JSON.stringify(body),
   });
 
-test("email template escapes user input and carries the need", () => {
+test("email template escapes user input, carries the need and a Reply-To + reply button", () => {
   const m = buildEnquiryEmail({ ...good, name: "A <script> B", message: "Hi & <b>there</b>" });
-  assert.match(m.subject, /WordPress speed optimization/);
+  assert.match(m.subject, /Project enquiry: WordPress speed optimization - A <script> B/);
   assert.ok(m.text.includes("Hi & <b>there</b>"));
+  assert.ok(m.text.includes("Reply to this email"));
   assert.ok(m.html.includes("A &lt;script&gt; B"));
   assert.ok(m.html.includes("Hi &amp; &lt;b&gt;there&lt;/b&gt;"));
   assert.ok(!m.html.includes("<script>"));
+  assert.deepEqual(m.replyTo, { email: "test@example.com", name: "A <script> B" });
+  assert.ok(m.replyHref.startsWith("mailto:test@example.com?subject=Re%3A%20Project%20enquiry"));
+  assert.ok(m.html.includes('href="mailto:test@example.com?subject=Re%3A%20Project%20enquiry'));
+  assert.ok(m.html.includes("Reply to A &lt;script&gt; B &rarr;"));
 });
 
 test("core validates, blocks honeypot, rate limits and reports unconfigured mail", async () => {
@@ -78,10 +83,21 @@ test("core validates, blocks honeypot, rate limits and reports unconfigured mail
   assert.equal(r.status, 503);
 });
 
-test("SMTP sender requires configuration", async () => {
+test("SMTP sender requires configuration and sets the visitor as Reply-To", async () => {
   assert.equal(smtpConfigured({}), false);
   assert.equal(smtpConfigured({ SMTP_HOST: "smtp.example.com", SMTP_USER: "u", SMTP_PASS: "p" }), true);
   await assert.rejects(() => sendViaSmtp(good, {}), (err) => err.code === "MAIL_NOT_CONFIGURED");
+
+  const mail = buildSmtpMail(good, {
+    SMTP_USER: "hello@mehedims.com",
+    MAIL_FROM: "Mehedi Hasan <hello@mehedims.com>",
+    MAIL_TO: "hello@mehedims.com",
+  });
+  assert.equal(mail.from, "Mehedi Hasan <hello@mehedims.com>");
+  assert.equal(mail.to, "hello@mehedims.com");
+  assert.equal(mail.replyTo, "Test User <test@example.com>");
+  assert.match(mail.subject, /WordPress speed optimization/);
+  assert.ok(mail.html.includes("Reply to Test User &rarr;"));
 });
 
 test("Resend sender builds the API payload", async () => {
@@ -111,16 +127,27 @@ test("Resend sender builds the API payload", async () => {
   }
 });
 
-test("Cloudflare Email binding receives the branded message", async () => {
+test("Cloudflare Email binding receives the branded message with replyTo", async () => {
   const sent = [];
   const binding = { send: async (msg) => { sent.push(msg); return { messageId: "msg_1" }; } };
   await sendViaEmailBinding(good, binding, { MAIL_FROM: "Mehedi <hello@mehedims.com>", MAIL_TO: "inbox@example.com" });
   assert.equal(sent.length, 1);
+  // plain address stays a string; display names become EmailAddress objects
   assert.equal(sent[0].to, "inbox@example.com");
-  assert.equal(sent[0].from, "Mehedi <hello@mehedims.com>");
-  assert.equal(sent[0].reply_to, "test@example.com");
-  assert.match(sent[0].subject, /WordPress speed optimization/);
-  assert.ok(sent[0].html.includes("New project enquiry"));
+  assert.deepEqual(sent[0].from, { email: "hello@mehedims.com", name: "Mehedi" });
+  // Cloudflare's field is replyTo (camelCase) with { email, name } - not reply_to
+  assert.deepEqual(sent[0].replyTo, { email: "test@example.com", name: "Test User" });
+  assert.equal(sent[0].reply_to, undefined);
+  assert.match(sent[0].subject, /Project enquiry: WordPress speed optimization - Test User/);
+  assert.ok(sent[0].html.includes("New project <span"));
+  assert.ok(sent[0].html.includes("enquiry</span>"));
+  assert.ok(sent[0].html.includes("Reply to Test User &rarr;"));
+
+  // defaults without a display name
+  await sendViaEmailBinding(good, binding, { MAIL_FROM: "no-reply@mehedims.com", MAIL_TO: "hello@mehedims.com" });
+  assert.equal(sent[1].from, "no-reply@mehedims.com");
+  assert.equal(sent[1].to, "hello@mehedims.com");
+
   await assert.rejects(() => sendViaEmailBinding(good, { send: async () => ({}) }, {}), /messageId/);
   await assert.rejects(() => sendViaEmailBinding(good, null, {}), (err) => err.code === "MAIL_NOT_CONFIGURED");
 });
@@ -154,6 +181,8 @@ test("Cloudflare Worker handles /api/contact with the EMAIL binding and assets o
   assert.deepEqual(await res.json(), { ok: true });
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, "hello@mehedims.com");
+  assert.deepEqual(sent[0].from, { email: "hello@mehedims.com", name: "Mehedi Hasan" });
+  assert.deepEqual(sent[0].replyTo, { email: "test@example.com", name: "Test User" });
 
   res = await worker.fetch(new Request("https://mehedims.com/work/"), env);
   assert.equal(await res.text(), "asset");

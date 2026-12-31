@@ -15,6 +15,24 @@ export function smtpConfigured(env = process.env) {
 }
 
 /**
+ * Message options for nodemailer; kept separate so it can be tested without
+ * opening a connection. Reply-To is the visitor, so Reply answers them.
+ * @param {{ name: string, email: string, need?: string, message: string }} m
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function buildSmtpMail(m, env = {}) {
+  const { subject, text, html } = buildEnquiryEmail(m);
+  return {
+    from: env.MAIL_FROM || `Portfolio <${env.SMTP_USER || "no-reply@localhost"}>`,
+    to: env.MAIL_TO || "hello@mehedims.com",
+    replyTo: `${m.name} <${m.email}>`,
+    subject,
+    text,
+    html,
+  };
+}
+
+/**
  * @param {{ name: string, email: string, need?: string, message: string }} m
  * @param {Record<string, string | undefined>} [env]
  */
@@ -42,14 +60,5 @@ export async function sendViaSmtp(m, env = process.env) {
     socketTimeout: 15_000,
   });
 
-  const { subject, text, html } = buildEnquiryEmail(m);
-
-  await transport.sendMail({
-    from: env.MAIL_FROM || `Portfolio <${user}>`,
-    to: env.MAIL_TO || "hello@mehedims.com",
-    replyTo: `${m.name} <${m.email}>`,
-    subject,
-    text,
-    html,
-  });
+  await transport.sendMail(buildSmtpMail(m, { ...env, SMTP_USER: user }));
 }

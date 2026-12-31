@@ -46,8 +46,9 @@ form that sends real email on every major host, and a two-page CV generated from
 - **A contact form that actually sends** - `POST /api/contact` with validation, a honeypot
   and a rate limit (5 per IP per hour). Adapters for Cloudflare Workers (Cloudflare Email
   Sending binding), Cloudflare Pages, Vercel, Netlify, Render, Docker, Heroku and any Node
-  host; SMTP via nodemailer or Resend. On a static-only host the form falls back to a
-  pre-filled `mailto:` with a copy button.
+  host; SMTP via nodemailer or Resend. The notification email is styled like the site and
+  sets the visitor as Reply-To, so one click on Reply answers them directly. On a
+  static-only host the form falls back to a pre-filled `mailto:` with a copy button.
 - **Original design system** - hairline blueprint frame with rivets, navy-to-electric-blue
   palette, Figtree type, word-by-word reveals, hand-built animated isometric SVG
   illustrations, a WebGL cloud-sky hero with a CSS fallback, orbit + tool wall, mega menu,
@@ -122,6 +123,14 @@ form that sends real email on every major host, and a two-page CV generated from
 | **Toolbox** | |
 | <img src="docs/screens/mobile-stack.png" alt="Mobile toolbox orbit" width="100%"> | |
 
+### Email notification
+
+The enquiry email is styled like the site and sets the visitor as Reply-To, so Gmail's (or any client's) Reply button answers them directly. It also carries a one-click "Reply to ..." mailto button.
+
+<p align="center">
+  <img src="docs/screens/email-enquiry.png" alt="Contact form email notification with Reply-To and a Reply button" width="560">
+</p>
+
 ### CV
 
 <p align="center">
@@ -130,7 +139,7 @@ form that sends real email on every major host, and a two-page CV generated from
   <img src="docs/screens/cv-page-2.png" alt="CV page 2" width="360">
 </p>
 
-All 37 reference captures live in [`docs/screens/`](docs/screens/).
+All 38 reference captures live in [`docs/screens/`](docs/screens/).
 
 ## Pages
 
@@ -192,7 +201,12 @@ The form validates in the browser, then `POST`s JSON to `/api/contact`. The endp
 - validates name, email, need and a message of 10+ characters,
 - ignores submissions that fill the hidden honeypot (`company-url`, sent as `website`),
 - rate-limits to 5 messages per IP per hour (per instance),
-- sends a branded HTML + plain-text email with the visitor as reply-to,
+- sends a site-styled HTML + plain-text email: navy dot-grid hero with the blue logo tile
+  and wordmark, hairline rules with rivets, blue square eyebrows, a message block, a
+  gradient Reply button and the navy footer,
+- sets the visitor as Reply-To (Cloudflare binding `replyTo`, Resend `reply_to`, SMTP
+  `Reply-To`) so a single click on Reply answers them directly - the email also has a
+  pre-filled `mailto:` Reply button,
 - returns JSON (`{ ok: true }` or `{ ok: false, error }`).
 
 | Where it runs | Adapter | Transport | Set in dashboard |
@@ -367,8 +381,8 @@ portfolio/
 ├─ vercel.json, render.yaml, Dockerfile, Procfile, app.json
 ├─ .env.example             SMTP / Resend / address config
 ├─ tests/contact.test.mjs   endpoint, adapters, Worker + EMAIL binding tests
-├─ public/                  fonts, art, tech icons, screenshots, og, CV, favicons, manifest,
-│                           robots.txt, llms.txt, _headers, _redirects
+├─ public/                  fonts, art, tech icons, screenshots, og, CV, email (logo + dot tile),
+│                           favicons, manifest, robots.txt, llms.txt, _headers, _redirects
 ├─ scripts/
 │  ├─ gen-art.mjs           animated isometric service illustration generator
 │  ├─ gen-cv.mjs            renders scripts/cv/cv.html → public/Mehedi-Hasan-CV.pdf
@@ -384,7 +398,7 @@ portfolio/
 │  ├─ pages/                index, services/, work/, blog/, rss.xml.ts, llms-full.txt.ts, 404
 │  ├─ scripts/              main.ts + lazy modules (sky, word-swap, steps, orbit, faq, filter, form...)
 │  └─ styles/               base.css, home.css, pages.css, art-anim.css (generated)
-├─ docs/                    DEPLOYMENT.md, DESIGN.md, brand/, screens/ (37 reference captures)
+├─ docs/                    DEPLOYMENT.md, DESIGN.md, brand/, screens/ (38 reference captures)
 ├─ .github/workflows/ci.yml
 └─ LICENSE (MIT)
 ```
