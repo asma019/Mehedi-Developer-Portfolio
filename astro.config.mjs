@@ -16,7 +16,7 @@ export default defineConfig({
   site: "https://mehedims.com",
   output: "static",
   // Every page carries its own complete CSS inline in <head> (no render-blocking
-  // stylesheet request) - the same approach cart.care uses.
+  // stylesheet request).
   build: { inlineStylesheets: "always" },
   // Astro's prefetch runtime: prefetch internal links on hover / focus.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },

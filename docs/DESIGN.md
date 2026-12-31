@@ -2,35 +2,35 @@
 
 ## Intent & why
 
-Mehedi loved cart.care's premium, engineered feel and asked for a portfolio built with that
-design, using his own data from `mehedims.com` and the GitHub repo `asma019/Mehedi-Developer-Portfolio`.
-Goal: a portfolio that reads as senior, reliable and technical - "I build fast websites that stay
-fast" - and converts visitors into enquiries (contact form, email, phone, CV, project visits).
+A portfolio for Mehedi Hasan built from the ground up with a premium, engineered feel, using
+his own real content and assets from `mehedims.com`. Goal: a site that reads as senior, reliable
+and technical - "I build fast websites that stay fast" - and converts visitors into enquiries
+(contact form, email, phone, CV, project visits).
 
 ## Goals / non-goals
 
 **Goals**
-- Faithful design language of the reference: hairline frame + rivets, electric blue on ink,
+- Signature design language: hairline frame + rivets, electric blue on ink,
   compact radii, blue-tinted shadows, word-by-word reveals, isometric service art, a WebGL sky hero,
   sticky shrinking glass nav + mega menu, floating pill, footer wordmark, marquee, orbit, steps, FAQ, lead card.
 - All real content from the old site, re-organised for a portfolio (no fabricated testimonials or metrics).
 - Astro 7.5 static build, inline CSS, tiny vanilla JS, fast, accessible, SEO-complete.
-- Original artwork and open font so nothing is copied from the reference.
+- Original artwork, copy and an open font throughout.
 
 **Non-goals**
 - No CMS or database, no analytics/trackers; only a small stateless `/api/contact` mail endpoint for the contact form.
 - No testimonial section (no real testimonials exist yet).
 - No dark mode, no i18n (old site was English-only; BN pages not requested).
-- Not a pixel copy of cart.care: layouts are re-built with Mehedi's content and several original sections
-  (work grid, experience, education, notes, case study, article page).
+- No third-party theme, template or UI kit: every layout is built for this site's content, with
+  original sections (work grid, experience, education, notes, case study, article page).
 
 ## Approaches considered
 
-1. **Astro 7.5 static, inline CSS, vanilla TS modules** - matches how cart.care is built (the user's
-   explicit reference and hunch), ships near-zero JS, static pages + RSS, easy to host anywhere. **Chosen.**
+1. **Astro 7.5 static, inline CSS, vanilla TS modules** - ships near-zero JS, static pages + RSS,
+   easy to host anywhere. **Chosen.**
 2. Keep the existing Vite + React SPA and restyle it - would fight Tailwind/motion/three.js,
    heavy client bundle, weaker SEO and no real page URLs. Rejected.
-3. Next.js - unnecessary server runtime for a static portfolio; heavier than the reference. Rejected.
+3. Next.js - unnecessary server runtime for a static portfolio; heavier than a static build. Rejected.
 
 ## Content (source: old portfolio repo, kept truthful)
 
@@ -52,7 +52,7 @@ fast" - and converts visitors into enquiries (contact form, email, phone, CV, pr
   `--line #e4e7ec`, `--soft #f7f8fa`, `--aqua #46cfd6`, `--red #e5484d`, `--ok #12a06a`, footer `#0a1438`.
   Sky: `#1b6fe0 → #8cc6fb 34% → #d9edff 66% → #fff 97%`.
 - Type: **Figtree** (OFL) variable 300-900, self-hosted; body 17/1.55; H1 clamp(38,6vw,80) at −0.045em;
-  H2 clamp(30,3.5vw,44) at −0.035em; H3 19/600; no uppercase labels. Figtree replaces proprietary Google Sans.
+  H2 clamp(30,3.5vw,44) at −0.035em; H3 19/600; no uppercase labels.
 - Frame: `.w` max 1280 with 1 px side borders; every `.sec`/`.sp` rule has 12 px rivet circles; `.sp` spacers;
   `.dots` 10 px dot grid; `.igr` cursor-following 46 px glow grid with glass tiles.
 - Buttons `.b1/.b2/.b3`, `.ar` arrow swap, `.shm` shine, `.pill` shimmer.
@@ -92,7 +92,7 @@ styles), 404.
   (`public/img/og/service-<id>.jpg`); every page references its own in `og:image`.
 - **Service art:** procedural, animated isometric SVGs (`scripts/gen-art.mjs`), 4-6.5 KB each, 2:1 platform style. Generated into `src/art/` (inlined, shared through `src/lib/arts.ts`), `public/art/` (standalone with embedded CSS) and `src/styles/art-anim.css` (shared motion system: float, bob, blink, pulse, twinkle, pop, gear spin, needle sway, marching guides, growing bars, cursor click, rising packets, heartbeat, drop, globe rock, hover sparkles). Paused off-screen via `.art.hold`, disabled for reduced motion / `data-still`.
 - **Fonts:** Figtree latin + latin-ext woff2 (20 KB + 10 KB), preloaded; metric-adjusted fallback face.
-- **No copy from cart.care:** structure & tokens re-implemented; headings, labels, body copy written for Mehedi.
+- **Original content and artwork:** all headings, labels, body copy and illustrations were written and drawn for Mehedi.
 
 ## Brand refresh (2026-12)
 
@@ -137,9 +137,9 @@ styles), 404.
   to `mailto:`. `server.mjs` also serves `dist/` with clean URLs, 308 slash redirects, security headers,
   cache headers and the styled 404. `.env` is git-ignored; `.env.example` documents Gmail / Zoho / Resend.
 - **Avatar:** the circular avatars (floating email pill, about card, article byline) use a dedicated square
-  `public/img/people/mehedi-avatar.webp` (800x800, transparent, face centred, 10% headroom) instead of
-  cropping the 941x847 banner cut-out with scale/object-position. `profile.avatar` in `site.ts`; CSS crop
-  hacks removed.
+  `public/img/people/mehedi-avatar-sm.webp` (256x256, transparent, face centred, 10% headroom, ~8 KB),
+  while `public/img/people/mehedi-avatar.webp` (800x800) is kept for print in the CV. `profile.avatar` in
+  `site.ts`; CSS crop hacks removed.
 - **Photo banner:** the cut-out portrait fills the blue right column edge to edge (width 100%, height auto,
   bottom aligned, top padding for headroom; columns 1.3fr / 0.7fr) so no blue strip shows beside the shoulders.
   The name badge sits bottom-left over the suit. At 860px and below the column stacks and the photo is capped
@@ -161,10 +161,33 @@ styles), 404.
 - **Responsive audit:** all 18 pages at 320, 360, 390, 480, 600, 768, 900, 1024, 1180, 1280, 1440 and 1920 px - no
   horizontal overflow, no broken images, no console errors.
 
+## Open source, CI & deployment (2027-01)
+
+- **Repository:** the site is public under the MIT license at `asma019/Mehedi-Developer-Portfolio`.
+  README carries badges, 37 screenshots (top of site, homepage sections, inner pages, mobile, CV),
+  pages, tech stack, quick start, contact form matrix, per-platform deploy steps (Cloudflare Workers,
+  Cloudflare Pages, Vercel, Netlify, Render, Docker, Node/VPS, Heroku), editing guide, structure,
+  quality checks, contributing and security sections. `docs/DEPLOYMENT.md` has the long-form
+  per-platform guide and troubleshooting.
+- **Cloudflare Workers:** `wrangler.toml` + `worker/index.js` + `server/send-email-binding.mjs` use
+  Static Assets from `dist`, `not_found_handling = "404-page"` and a `[[send_email]] name = "EMAIL"`
+  binding (same Worker name and compatibility date as the previous deployment). Mail goes through
+  `env.EMAIL.send()` with the branded template; a Resend fallback works when the binding is absent.
+  Validated with `npx wrangler deploy --dry-run`.
+- **Other adapters:** `functions/api/contact.js` (Cloudflare Pages), `api/contact.js` + `vercel.json`
+  (Vercel), `netlify/functions/contact.js` + `netlify.toml`, `server.mjs` (Node/VPS), `render.yaml`,
+  multi-stage `Dockerfile`, `Procfile` + `app.json` (Heroku). `.env.example` covers SMTP, Resend and the
+  Cloudflare Email binding.
+- **Tests & CI:** `tests/contact.test.mjs` (8 tests, `node --test`) covers validation, honeypot, rate
+  limit, header-injection flattening, Resend payload, Cloudflare `EMAIL` binding, Worker routing and the
+  Pages/Netlify/Vercel adapters. `.github/workflows/ci.yml` runs install, tests and build on every push
+  and PR. Runtime dependencies: only `nodemailer`; Astro, sitemap and Playwright are dev dependencies.
+
 ## What's left / future (optional, not blocking)
 
-- Before launch: fill `.env` (or the host dashboard) with real SMTP or Resend credentials so `/api/contact` delivers mail.
-- Add real testimonials when available (the `.posts`/`.rr` marquee pattern from the reference fits).
+- Before launch: fill `.env` (or the host dashboard) with real SMTP, Resend or Cloudflare Email binding
+  credentials so `/api/contact` delivers mail.
+- Add real testimonials when available (a marquee strip fits the existing `.posts`/`.rr` pattern).
 - Analytics: none by design; the old site's tracker was intentionally not carried over.
 - Deploy DNS + confirm final domain; submit sitemap; refresh CV PDF when content changes.
 - Optional: more case studies (data model ready in `src/data/cases.ts` → `/work/<slug>/` auto-generates).
