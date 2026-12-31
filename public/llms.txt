@@ -1,32 +1,54 @@
-# Mehedi Hasan - Web Developer & Support Engineer
+# mehedi hasan - Web Developer & Support Engineer
 
-> Fast, reliable websites built with React, Next.js and WordPress - backed by real VPS, hosting and cloud operations experience. 4+ years of experience, 15+ projects delivered for clients worldwide.
+> Fast, reliable websites built with React, Next.js, Laravel, Go and WordPress - backed by real VPS, PowerDNS, hosting and cloud operations experience. Based in Khulna, Bangladesh; working with clients worldwide.
 
 Portfolio: https://mehedims.com/
+Full content (Markdown): https://mehedims.com/llms-full.txt
 CV (PDF): https://mehedims.com/Mehedi-Hasan-CV.pdf
+Notes: https://mehedims.com/blog/
+Selected work: https://mehedims.com/work/
+RSS: https://mehedims.com/rss.xml
 
 ## Services
 
-- Full-stack web development - React, Next.js, Go, PHP/Laravel, Python, MySQL, PostgreSQL, Redis
-- WordPress performance - audits, LiteSpeed caching, Core Web Vitals wins
-- Hosting & server operations - NGINX, Caddy, VPS setup (Ubuntu/AlmaLinux/Debian), cPanel, CloudPanel
-- Technical support - hosting & cloud troubleshooting with clear, reproducible communication
+Overview: https://mehedims.com/services/
 
-## Projects
+- [Frontend Development](https://mehedims.com/services/frontend/) - React, Next.js, TypeScript and Tailwind CSS interfaces
+- [Backend & APIs](https://mehedims.com/services/backend/) - Node.js, Go, Laravel and Python services with MySQL, PostgreSQL and Redis
+- [WordPress & CMS](https://mehedims.com/services/wordpress/) - custom themes, WooCommerce and content platforms
+- [Performance & Core Web Vitals](https://mehedims.com/services/speed/) - audits, caching, images, assets and database fixes in priority order
+- [Hosting & Servers](https://mehedims.com/services/hosting/) - AlmaLinux (favourite), Ubuntu, Debian, NGINX, Caddy, PowerDNS clusters, VPS setup, cPanel, CloudPanel, WHMCS
+- [Technical Support](https://mehedims.com/services/support/) - hosting, DNS, email and WordPress support, docs and walkthroughs
+- [Full Product Builds](https://mehedims.com/services/product/) - marketplaces, SaaS tools and platforms from idea to launch
+- [Domains, DNS & Email](https://mehedims.com/services/dns/) - PowerDNS clusters, records, deliverability and zero-downtime migrations
 
-- [Tools.BD](https://tools.bd/) - free network & domain tools: DNS, WHOIS, email-security analysis, ASN/IP/prefix lookup. Built with Go, PostgreSQL, Redis, SSE, Caddy.
+## Selected work
+
+- [Tools.BD](https://tools.bd/) - free network & domain tools: DNS, WHOIS, email-security analysis, ASN/IP/prefix lookup. Built with Go, PostgreSQL, Redis, SSE, Caddy. Case study: https://mehedims.com/work/tools-bd/
+- [CodeXSell](https://codexsell.com/) - GPL digital-products marketplace (2000+ themes/plugins, memberships, admin panel), full Laravel build.
 - [AsiaBio Link](https://asiabio.link/) - URL shortener for developers and marketers, built in Laravel.
 - [BuyAPet UK](https://buyapet.co.uk/) - UK pet classifieds marketplace; theme updates and speed optimization.
-- [CodeXSell](https://codexsell.com/) - GPL digital-products marketplace (2000+ themes/plugins, memberships, admin panel), full Laravel build.
 - [Zeely Realty](https://zeelyrealty.com/) - real-estate buy/rent broker platform, full Laravel system.
 - [Diploma ICU](https://diploma.icu/) - blog and resources for Bangladeshi students; custom WordPress theme and content.
 - [Saajkonna](https://saajkonna.com/) - WooCommerce beauty e-commerce, end-to-end speed optimization.
 
+## Notes
+
+- [How I audit a slow WordPress site](https://mehedims.com/blog/wordpress-performance-audits/) - measure first, then caching, images, assets and hosting.
+- [Reproducible support: getting "it doesn't work" fixed in one reply](https://mehedims.com/blog/reproducible-support-questions/) - what to include in a support ticket.
+- [Handover notes: leaving a project that survives you](https://mehedims.com/blog/smoother-project-handoffs/) - access inventory, runbook and walkthrough.
+- [DNS records, explained by someone who runs them for a living](https://mehedims.com/blog/dns-records-that-matter/) - the record types that decide whether a site and email work.
+
 ## Experience
 
-- Technical Support Engineer - Zorn Ventures Limited (SatisfyHost & BengalCloud brands), 2026-present
+- Technical Support Engineer - Zorn Ventures Limited (SatisfyHost & BengalCloud brands), May 2026 - present
 - Chief Information Officer - TechZ IT, 2025
-- Freelance Web Developer - Upwork & Fiverr, 2021-present
+- Freelance Web Developer - Upwork & Fiverr, 2021 - present
+
+## Education
+
+- Diploma in Engineering, Computer Science Technology - Mangrove Institute of Science and Technology, 2023 - 2027 (expected)
+- NSDA Web Design and Development for Freelancing, Level 3 - result published December 2025
 
 ## Profiles
 
@@ -37,4 +59,4 @@ CV (PDF): https://mehedims.com/Mehedi-Hasan-CV.pdf
 
 ## Contact
 
-Available for freelance projects. Reach out through the website contact form at https://mehedims.com/#contact or via the profiles above.
+Available for freelance projects. Reach out through the contact form at https://mehedims.com/#contact, call +880 1957 594446, or use the profiles above.

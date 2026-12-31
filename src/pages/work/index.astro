@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import Words from "../../components/Words.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import Contact from "../../components/Contact.astro";
+import { projects, workIntro } from "../../data/site";
+import { collectionPage, breadcrumb, projectsList, SITE_URL } from "../../lib/schema";
+
+const cats = [
+  { key: "all", label: "All work" },
+  { key: "Full-stack", label: "Full-stack" },
+  { key: "WordPress", label: "WordPress" },
+  { key: "Web Platform", label: "Platform" },
+  { key: "Performance", label: "Performance" },
+];
+
+const description =
+  "Selected work by Mehedi Hasan - full-stack platforms, WordPress builds and speed optimization: Tools.BD, CodeXSell, AsiaBio Link, BuyAPet UK and more.";
+
+const jsonLd = [
+  collectionPage({
+    id: `${SITE_URL}/work/#page`,
+    name: "Work - Mehedi Hasan",
+    url: `${SITE_URL}/work/`,
+    description,
+    mainEntity: `${SITE_URL}/work/#list`,
+  }),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work/" },
+  ]),
+  projectsList(),
+];
+---
+
+<Base
+  title="Work - Mehedi Hasan | Full-stack, WordPress & Speed Projects"
+  description={description}
+  imageAlt="Selected work by Mehedi Hasan - Tools.BD, CodeXSell, AsiaBio Link and more"
+  active="work"
+  jsonLd={jsonLd}
+>
+  <section class="ph">
+    <canvas class="sky" data-sky aria-hidden="true"></canvas>
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><span aria-current="page">Work</span>
+        </nav>
+        <h1 class="bw"><Words text="Work that survives launch day." /></h1>
+        <p>{workIntro.sub}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <section class="sec" data-filter-root>
+      <div class="fbar">
+        <div class="fchips" role="group" aria-label="Filter projects by type">
+          {cats.map((c, i) => (
+            <button type="button" data-filter={c.key} aria-pressed={i === 0 ? "true" : "false"}>
+              {c.label}<sup></sup>
+            </button>
+          ))}
+        </div>
+        <span class="fcount" data-filter-count aria-live="polite">{projects.length} projects</span>
+      </div>
+      <div class="wg" data-filter-grid>
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <div class="sp"></div>
+    <Contact />
+  </div>
+</Base>

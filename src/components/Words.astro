@@ -1,0 +1,12 @@
+---
+// A heading's words as `.wd` spans with a running `--i` index so CSS can
+// stagger their rise-in. Wrap inside <h2 class="bw">…</h2>.
+interface Props {
+  text: string;
+  from?: number;
+}
+const { text, from = 0 } = Astro.props;
+const words = text.trim().split(/\s+/).filter(Boolean);
+---
+
+{words.map((w, i) => <Fragment><span class="wd" style={`--i:${from + i}`}>{w}</span>{" "}</Fragment>)}

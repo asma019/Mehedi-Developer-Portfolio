@@ -1,0 +1,140 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import Arrow from "./Arrow.astro";
+import { promoBar, services } from "../data/site";
+
+interface Props {
+  active?: "home" | "work" | "notes" | "case" | "services";
+}
+const { active } = Astro.props;
+
+const groups = ["Build", "Publish", "Run", "Products"];
+const byGroup = (g: string) => services.filter((s) => s.group === g);
+
+const links = [
+  { label: "Home", href: "/", key: "home" },
+  { label: "Work", href: "/work/", key: "work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Notes", href: "/blog/", key: "notes" },
+  { label: "About", href: "/#about" },
+];
+---
+
+<!-- Promo / availability bar -->
+<div class="bar">
+  <span class="lb">{promoBar.long}</span>
+  <span class="sb1">{promoBar.short}</span>
+  <a href={promoBar.cta.href}>
+    {promoBar.cta.label}
+    <Icon name="arrow-right" />
+  </a>
+</div>
+
+<header class="hd-site">
+  <div class="nav" id="nav">
+    <div class="in">
+      <a class="logo" href="/" aria-label="mehedi hasan - home">
+        <Logo size={34} tone="navy" />
+        <span class="wm"><b>mehedi</b> <span>hasan</span><i aria-hidden="true"></i></span>
+      </a>
+
+      <nav class="links" aria-label="Main">
+        <span class="thumb" aria-hidden="true"></span>
+        <a href="/" aria-current={active === "home" ? "page" : undefined}><span>Home</span></a>
+        <button type="button" aria-expanded="false" aria-controls="mega" aria-current={active === "services" ? "true" : undefined}>
+          <span>Services</span>
+          <Icon name="chevron-down" />
+        </button>
+        <a href="/work/" aria-current={active === "work" ? "page" : undefined}><span>Work</span></a>
+        <a href="/#experience"><span>Experience</span></a>
+        <a href="/blog/" aria-current={active === "notes" ? "page" : undefined}><span>Notes</span></a>
+        <a href="/#about"><span>About</span></a>
+      </nav>
+
+      <div class="r">
+        <a class="b b1" href="/#contact"><span>Let’s Talk</span></a>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+          <i></i><i></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="sheet" id="sheet" inert>
+      <div class="shi">
+        <ul class="pgs">
+          {links.slice(0, 1).map((l) => (
+            <li>
+              <a href={l.href} aria-current={active === l.key ? "page" : undefined}>
+                <Icon name="layout" />{l.label}
+              </a>
+            </li>
+          ))}
+          <li class="acc">
+            <button type="button" aria-expanded="false" aria-controls="acc-services" aria-current={active === "services" ? "true" : undefined}>
+              <Icon name="layers" />
+              <span>Services</span>
+              <Icon name="chevron-down" />
+            </button>
+            <div class="acb" id="acc-services">
+              <div>
+                {groups.map((g) => (
+                  <div class="mgc">
+                    <p>{g}</p>
+                    {byGroup(g).map((s) => (
+                      <a href={`/services/${s.id}/`}>
+                        <span class="mi"><Icon name={s.icon} /></span>
+                        <span><b>{s.title}</b><small>{s.blurb}</small></span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
+                <a class="sh-all" href="/services/">All services<Arrow /></a>
+              </div>
+            </div>
+          </li>
+          {links.slice(1).map((l) => (
+            <li>
+              <a href={l.href} aria-current={active === l.key ? "page" : undefined}>
+                <Icon name={l.key === "work" ? "boxes" : l.key === "notes" ? "file" : l.label === "Experience" ? "briefcase" : "chat"} />
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="shl">
+          <span>Have a project in mind?</span>
+          <small>Let’s talk about it</small>
+        </div>
+        <div class="shb">
+          <a class="b b1" href="/#contact"><span>Let’s Talk</span></a>
+          <a class="b b2" href="/Mehedi-Hasan-CV.pdf" download><span>Download CV</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop mega menu -->
+  <div class="mega" id="mega" inert>
+    <div class="mgg">
+      {groups.map((g) => (
+        <div class="mgc">
+          <p>{g}</p>
+          {byGroup(g).map((s) => (
+            <a href={`/services/${s.id}/`}>
+              <span class="mi"><Icon name={s.icon} /></span>
+              <span><b>{s.title}</b><small>{s.blurb}</small></span>
+            </a>
+          ))}
+        </div>
+      ))}
+      <a class="mg-all" href="/services/"><span>Explore all services</span><Arrow /></a>
+    </div>
+    <div class="mgf">
+      <span class="mgi"><Icon name="spark" /></span>
+      <p><b>Have a project in mind?</b><span>Tell me what you’re building. I’ll tell you what I’d fix first - free.</span></p>
+      <a class="b b1" href="/#contact"><span>Let’s Talk</span><Arrow /></a>
+    </div>
+  </div>
+</header>

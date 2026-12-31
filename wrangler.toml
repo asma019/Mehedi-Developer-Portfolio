@@ -1,24 +1,22 @@
 # Cloudflare Workers + Static Assets configuration.
-# Deploy: `npx wrangler deploy` (also used by Cloudflare's Git-connected
-# Workers builds — build command `npm run build`, deploy command above).
+# Deploy: `npx wrangler deploy` (or connect the repo in Cloudflare Workers
+# Builds: build command `npm run build`, deploy command `npx wrangler deploy`).
 #
-# Dashboard variables to set: MAIL_FROM, MAIL_TO
-# (the EMAIL binding handles authentication — no API token needed).
-# NOTE: the name must match the Worker's name in the Cloudflare dashboard
-# (the Git-connected build refuses to run otherwise).
+# Dashboard variables: MAIL_FROM, MAIL_TO
+# (the EMAIL binding handles authentication - no API token needed; the from
+# address must be a verified domain in the Cloudflare account).
+# NOTE: the name must match the Worker in the Cloudflare dashboard.
 name = "mehedi-developer-portfolio"
-main = "worker/index.ts"
+main = "worker/index.js"
 compatibility_date = "2026-08-23"
 compatibility_flags = ["nodejs_compat"]
 
-# Email Sending Worker binding — no API token required.
-# Emails are dispatched via env.EMAIL.send() in the worker code.
-# The "from" address must be a verified domain in your Cloudflare account.
+# Email Sending Worker binding - dispatch via env.EMAIL.send() in worker/index.js.
 [[send_email]]
 name = "EMAIL"
 remote = true
 
 [assets]
 directory = "./dist"
-# Unknown paths serve dist/404.html (the styled 404 page) with a 404 status
+# Unknown paths serve dist/404.html (the styled 404 page) with a 404 status.
 not_found_handling = "404-page"

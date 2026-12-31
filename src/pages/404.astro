@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+---
+
+<Base title="Page not found - Mehedi Hasan" description="This page isn’t here. Head back home or browse the work and notes." noindex>
+  <section class="ph">
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><span aria-current="page">404</span>
+        </nav>
+        <div class="nf-ct">
+          <div class="big404" aria-hidden="true">404</div>
+          <h1>This page isn’t here.</h1>
+          <p>The link may be old, or the page moved. Try the work, the notes, or head back home.</p>
+          <div class="ct">
+            <a class="b b1" href="/"><span>Back home</span><Arrow /></a>
+            <a class="b b2" href="/work/"><span>See my work</span><Arrow /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 272" width="310" height="272" role="img" aria-hidden="true"><style>
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.art.hold, .art.hold * { animation-play-state: paused !important; }
+.a-float { animation: aFloat var(--t, 4.6s) ease-in-out var(--d, 0s) infinite; }
+.a-float2 { animation: aFloatSm var(--t, 3.8s) ease-in-out var(--d, 0s) infinite; }
+.a-bob { animation: aBob var(--t, 5.4s) ease-in-out var(--d, 0s) infinite; }
+.a-blink { animation: aBlink var(--t, 2.6s) ease-in-out var(--d, 0s) infinite; }
+.a-pulse { animation: aPulse var(--t, 3s) ease-in-out var(--d, 0s) infinite; }
+.a-spark, .a-twinkle { transform-box: fill-box; transform-origin: center; animation: aTwinkle var(--t, 3.4s) ease-in-out var(--d, 0s) infinite; }
+.a-pop { transform-box: fill-box; transform-origin: center; animation: aPop .85s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.a-gear { transform-origin: 0 0; animation: aSpin var(--t, 18s) linear infinite; }
+.a-needle { transform-origin: var(--ox, 0px) var(--oy, 0px); animation: aSway var(--t, 4s) ease-in-out infinite; }
+.a-march { animation: aMarch 2.8s linear infinite; }
+.a-growbar { transform-box: fill-box; transform-origin: 50% 100%; animation: aGrow var(--t, 3.4s) cubic-bezier(.22, 1, .36, 1) var(--d, 0s) infinite; }
+.a-cursorpress { transform-box: fill-box; transform-origin: 0 0; animation: aCursor 3.6s ease-in-out infinite; }
+.a-click { transform-box: fill-box; transform-origin: center; opacity: 0; animation: aClick 3.6s ease-out infinite; }
+.a-rise { animation: aRise var(--t, 2.8s) ease-out var(--d, 0s) infinite; }
+.a-heart { transform-box: fill-box; transform-origin: center; animation: aHeart 2.6s ease-in-out infinite; }
+.a-drop { animation: aDrop var(--t, 2.4s) ease-in-out infinite; }
+.a-globe { transform-box: fill-box; transform-origin: center; animation: aGlobe var(--t, 7s) ease-in-out infinite; }
+.a-wiggle { transform-box: fill-box; transform-origin: 50% 80%; animation: aWiggle var(--t, 4.6s) ease-in-out infinite; }
+.a-hover { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .35s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
+.cell:hover .a-hover, .cell:focus-visible .a-hover { opacity: 1; transform: none; }
+.cell:hover .a-cursorpress, .cell:hover .a-click { animation-duration: 1.3s; }
+.cell:hover .a-drop { animation-duration: 1.2s; }
+@keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes aFloatSm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.6px); } }
+@keyframes aBob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.5px, -5px); } }
+@keyframes aBlink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes aPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes aTwinkle { 0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.12) rotate(20deg); } }
+@keyframes aPop { 0% { opacity: 0; transform: translateY(7px) scale(.82); } 60% { opacity: 1; transform: translateY(-2px) scale(1.03); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes aSpin { to { transform: rotate(360deg); } }
+@keyframes aSway { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(20deg); } }
+@keyframes aMarch { to { stroke-dashoffset: -12; } }
+@keyframes aGrow { 0%, 100% { transform: scaleY(.78); } 50% { transform: scaleY(1); } }
+@keyframes aCursor {
+  0%, 42%, 100% { transform: translate(0, 0) scale(1); }
+  48% { transform: translate(1.6px, 1.6px) scale(.88); }
+  54% { transform: translate(0, 0) scale(1); }
+}
+@keyframes aClick {
+  0%, 40% { transform: scale(.25); opacity: 0; }
+  45% { opacity: .85; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes aRise { 0% { transform: translateY(4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes aHeart { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+@keyframes aDrop { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3.5px); } }
+@keyframes aGlobe { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes aWiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .a-float, .a-float2, .a-bob, .a-blink, .a-pulse, .a-spark, .a-twinkle, .a-pop, .a-gear, .a-needle, .a-march, .a-growbar, .a-cursorpress, .a-click, .a-rise, .a-heart, .a-drop, .a-globe, .a-wiggle { animation: none !important; }
+  .a-click, .a-rise { opacity: 0 !important; }
+  .a-hover { transition: none !important; }
+}
+html[data-still] .art, html[data-still] .art * { animation: none !important; transition: none !important; }
+</style><defs><radialGradient id="pr-gs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dfeaff"/><stop offset="1" stop-color="#eef4ff" stop-opacity=".2"/></radialGradient></defs><path class="a-march" d="M96.1 136L213.9 244" fill="none" stroke="#c9d9f2" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 5"/><path class="a-march" d="M213.9 136L96.1 244" fill="none" stroke="#c9d9f2" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M155 128L262.4 190L155 252L47.6 190Z" fill="url(#pr-gs)"/><path d="M155 132L238.1 180L155 228L71.9 180Z" fill="#f7faff" stroke="#17367c" stroke-width="1.8" stroke-linejoin="round"/><path d="M155 139L226 180L155 221L84 180Z" fill="none" stroke="#c6d9f6" stroke-width="1.2" stroke-linejoin="round"/><path d="M238.1 180L155 228L155 238L238.1 190Z" fill="#c8daf8" stroke="#17367c" stroke-width="1.8" stroke-linejoin="round"/><path d="M71.9 180L155 228L155 238L71.9 190Z" fill="#dfeafc" stroke="#17367c" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="215.6" cy="198" rx="2" ry="2.6" fill="#8fb4f5"/><ellipse cx="203.5" cy="205" rx="2" ry="2.6" fill="#b9cff7"/><g class="a-float2" style="--t:5.4s;--d:-.5s"><path d="M205.2 147L186.2 158L186.2 190L205.2 179Z" fill="#c8daf8" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M167.1 147L186.2 158L186.2 190L167.1 179Z" fill="#dfeafc" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M186.2 136L205.2 147L186.2 158L167.1 147Z" fill="#f7faff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M171.5 161.5L181 167L181 163.6L171.5 158.1Z" fill="#b3d2ff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M171.5 168.5L178.4 172.5L178.4 169.1L171.5 165.1Z" fill="#d5e3fa" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/></g><path d="M163.7 143L137.7 158L137.7 186L163.7 171Z" fill="#155cee" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M111.7 143L137.7 158L137.7 186L111.7 171Z" fill="#2a6bf5" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M137.7 128L163.7 143L137.7 158L111.7 143Z" fill="#4f8cff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M117.8 159.5L131.6 167.5L131.6 163.9L117.8 155.9Z" fill="#cfe0ff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round" opacity="0.9"/><path d="M117.8 166.5L126.4 171.5L126.4 167.9L117.8 162.9Z" fill="#cfe0ff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round" opacity="0.6"/><g class="a-float" style="--t:4.2s;--d:-.6s"><path d="M153.3 122L138.5 130.5L138.5 147.5L153.3 139Z" fill="#33bcc7" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M123.8 122L138.5 130.5L138.5 147.5L123.8 139Z" fill="#5cd7de" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M138.5 113.5L153.3 122L138.5 130.5L123.8 122Z" fill="#93e8ec" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/></g><path d="M167.1 175L146.3 187L146.3 211L167.1 199Z" fill="#d7e5fc" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M125.6 175L146.3 187L146.3 211L125.6 199Z" fill="#eef4ff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M146.3 163L167.1 175L146.3 187L125.6 175Z" fill="#ffffff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><g class="a-blink" style="--t:3.4s;--d:-.3s"><path d="M130.8 188L141.1 194L141.1 190.6L130.8 184.6Z" fill="#4f8cff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/></g><path d="M130.8 194L137.7 198L137.7 194.6L130.8 190.6Z" fill="#d5e3fa" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><g class="a-float2" style="--t:4.6s;--d:-1.7s"><path d="M116.9 168L106.5 174L106.5 186L116.9 180Z" fill="#74a7fb" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M96.1 168L106.5 174L106.5 186L96.1 180Z" fill="#93bcff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/><path d="M106.5 162L116.9 168L106.5 174L96.1 168Z" fill="#b3d2ff" stroke="#17367c" stroke-width="1.7" stroke-linejoin="round"/></g><g class="a-spark" style="--t:3.8s"><path d="M187.9 108L190.6 114.3L196.9 117L190.6 119.7L187.9 126L185.2 119.7L178.9 117L185.2 114.3Z" fill="#ffcf5c" stroke="#17367c" stroke-width="1.4" stroke-linejoin="round"/></g><path class="a-twinkle" style="--d:0.4s" d="M256 94H264M260 90V98" fill="none" stroke="#9fb9ea" stroke-width="1.6" stroke-linecap="round"/><path class="a-twinkle" style="--d:1.2s" d="M36.5 98H43.5M40 94.5V101.5" fill="none" stroke="#9fb9ea" stroke-width="1.6" stroke-linecap="round"/><path class="a-hover" d="M244 52L245.8 56.2L250 58L245.8 59.8L244 64L242.2 59.8L238 58L242.2 56.2Z" fill="#ffcf5c" stroke="#17367c" stroke-width="1.4" stroke-linejoin="round"/><path class="a-hover" style="transition-delay:.07s" d="M72 145.5L73.4 148.7L76.5 150L73.4 151.4L72 154.5L70.7 151.4L67.5 150L70.7 148.7Z" fill="#93e8ec" stroke="#17367c" stroke-width="1.4" stroke-linejoin="round"/></svg>

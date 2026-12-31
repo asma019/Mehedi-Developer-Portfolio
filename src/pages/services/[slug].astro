@@ -1,0 +1,219 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Arrow from "../../components/Arrow.astro";
+import Words from "../../components/Words.astro";
+import Steps from "../../components/Steps.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import Contact from "../../components/Contact.astro";
+import { services, projects, process, getEmail } from "../../data/site";
+import { servicePages } from "../../data/servicePages";
+import { posts } from "../../data/posts";
+import { arts } from "../../lib/arts";
+import { parseHl } from "../../lib/text";
+import { enc } from "../../lib/email";
+import { servicePageSchema, breadcrumb, faqPage, SITE_URL } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return services
+    .filter((s) => servicePages[s.id])
+    .map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const sp = servicePages[service.id]!;
+const t = parseHl(sp.introTitle);
+const relatedProjects = sp.related
+  .map((name) => projects.find((p) => p.name === name))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
+const relatedNotes = (sp.notes ?? [])
+  .map((slug) => posts.find((p) => p.slug === slug))
+  .filter((p): p is (typeof posts)[number] => Boolean(p));
+const emailHex = enc(getEmail());
+const canonical = `/services/${service.id}/`;
+
+const jsonLd = [
+  servicePageSchema(service, { stack: sp.stack, description: sp.metaDescription }),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: service.title, path: canonical },
+  ]),
+  faqPage(sp.faqs, `${SITE_URL}${canonical}#faq`),
+];
+---
+
+<Base
+  title={sp.metaTitle}
+  description={sp.metaDescription}
+  canonical={canonical}
+  image={`/img/og/service-${service.id}.jpg`}
+  imageAlt={`${service.title} by Mehedi Hasan`}
+  active="services"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="ph">
+    <canvas class="sky" data-sky aria-hidden="true"></canvas>
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><a href="/services/">Services</a><i>/</i><span aria-current="page">{service.title}</span>
+        </nav>
+        <span class="pill">Service · {service.title}</span>
+        <h1 class="bw"><Words text={sp.heroTitle} /></h1>
+        <p>{sp.heroSub}</p>
+        <ul class="hk">
+          {sp.outcomes.map((o) => <li><Icon name="check" />{o}</li>)}
+        </ul>
+        <div class="ct">
+          <a class="b b1 shm" href="#contact"><span>Get a quote</span><Arrow /></a>
+          <a class="b b2" href="#included"><span>What's included</span><Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <!-- Intro + animated illustration -->
+    <section class="sec">
+      <div class="cs2">
+        <div class="tx">
+          <span class="eb">{service.title}</span>
+          <h2 class="bw">
+            <Words text={t.before} />
+            {t.hl && <><span class="hl"><Words text={t.hl} from={t.beforeCount} /></span>{" "}</>}
+            {t.after && <Words text={t.after} from={t.beforeCount + t.hlCount} />}
+          </h2>
+          {sp.intro.map((p) => <p>{p}</p>)}
+          <ul class="pt2">
+            {sp.deliverables.map((d) => <li><Icon name="check" />{d}</li>)}
+          </ul>
+          <div class="tags" aria-label="Tools and technologies">
+            {sp.stack.map((x) => <span>{x}</span>)}
+          </div>
+          <div class="cta-row">
+            <a class="b b1" href="#contact"><span>Talk about this</span><Arrow /></a>
+            <a class="b b3" href="/services/"><span>All services</span><Arrow /></a>
+          </div>
+        </div>
+        <div class="feed">
+          <div class="art svc-art" aria-hidden="true" data-art set:html={arts[service.id]} />
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- What's included -->
+    <section class="sec" id="included">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">What's included</span>
+          <h2 class="bw"><Words text="What you get when we work together." /></h2>
+          <p>Everything below is part of the scope. If something is not needed, we leave it out and say so in writing.</p>
+        </div>
+      </div>
+      <ul class="ip svc-ip rv">
+        {sp.included.map((it) => (
+          <li>
+            <span class="ib"><Icon name={it.icon} /></span>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- Process -->
+    <section class="sec">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{process.eyebrow}</span>
+          <h2 class="bw"><Words text={process.title} /></h2>
+          <p>{process.sub}</p>
+        </div>
+        <Steps />
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- Related work -->
+    <section class="sec" id="related">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">Related work</span>
+          <h2 class="bw"><Words text="Work connected to this service." /></h2>
+        </div>
+      </div>
+      <div class="wg">
+        {relatedProjects.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="work-more">
+        <p>More platforms, WordPress builds and speed work in the full portfolio.</p>
+        <a class="b b3" href="/work/"><span>See all work</span><Arrow /></a>
+      </div>
+    </section>
+
+    {
+      relatedNotes.length > 0 && (
+        <>
+          <div class="sp"></div>
+          <section class="sec">
+            <div class="pad">
+              <div class="hd">
+                <span class="eb">Notes</span>
+                <h2 class="bw"><Words text="Read more on this topic." /></h2>
+              </div>
+            </div>
+            <div class="rn-list">
+              {relatedNotes.map((p) => (
+                <a href={`/blog/${p.slug}/`}>
+                  <span>
+                    <b>{p.title}</b>
+                    <small>{p.excerpt}</small>
+                  </span>
+                  <Icon name="arrow-right" />
+                </a>
+              ))}
+            </div>
+          </section>
+        </>
+      )
+    }
+
+    <div class="sp"></div>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq">
+      <div class="sl">
+        <div class="tx dots">
+          <span class="eb">FAQ</span>
+          <h2 class="bw"><Words text="Common questions about this service." /></h2>
+          <div class="cta-row">
+            <a class="b b3" href="/#contact" data-mail-link={emailHex}><span>Email me</span><Arrow /></a>
+          </div>
+        </div>
+        <div class="fq" data-faq>
+          {sp.faqs.map((it, i) => (
+            <div class={i === 0 ? "qa on" : "qa"}>
+              <h3>
+                <button type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`faq-${i}`}>
+                  {it.q}<Icon name="plus" />
+                </button>
+              </h3>
+              <div class="qp" id={`faq-${i}`} inert={i > 0}><div><p>{it.a}</p></div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <Contact />
+  </div>
+</Base>

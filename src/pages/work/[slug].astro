@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Arrow from "../../components/Arrow.astro";
+import Words from "../../components/Words.astro";
+import Contact from "../../components/Contact.astro";
+import { cases } from "../../data/cases";
+import { caseStudy, breadcrumb } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return Object.values(cases).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+
+const jsonLd = [
+  caseStudy(c),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work/" },
+    { name: c.name, path: `/work/${c.slug}/` },
+  ]),
+];
+---
+
+<Base
+  title={`${c.name} Case Study - Instant DNS, WHOIS & Email Security | Mehedi Hasan`}
+  description={c.summary}
+  canonical={`/work/${c.slug}/`}
+  imageAlt={`${c.name} - ${c.kind} case study by Mehedi Hasan`}
+  active="case"
+  ogType="article"
+  image={`/img/og/${c.slug}.jpg`}
+  jsonLd={jsonLd}
+>
+  <section class="ph">
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><a href="/work/">Work</a><i>/</i><span aria-current="page">{c.name}</span>
+        </nav>
+        <span class="pill">Case study · {c.kind}</span>
+        <h1 class="bw"><Words text={c.title} /></h1>
+        <p>{c.summary}</p>
+        <div class="tags">
+          {c.stack.map((s) => <span>{s}</span>)}
+        </div>
+        <div class="ct">
+          <a class="b b1" href={c.url} target="_blank" rel="noopener">
+            <span>Visit {c.name}</span><Icon name="arrow-up-right" />
+          </a>
+          <a class="b b2" href="/work/"><span>All work</span><Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <section class="sec case-shot">
+      <div class="win-wrap">
+        <div class="win">
+          <div class="chrome">
+            <span class="dots3"><i></i><i></i><i></i></span>
+            <span class="url"><Icon name="lock" />{c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+            <span class="spacer"></span>
+          </div>
+          <img src={c.shot} alt={`${c.name} home page - ${c.kind}`} width="1280" height="800" loading="eager" decoding="async" />
+        </div>
+        <span class="win-note"><i></i>Live at {c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="cs-body">
+        <aside class="cs-side">
+          <div><div class="cs-lab">Role</div><b>{c.role}</b></div>
+          <div><div class="cs-lab">Year</div><b>{c.year}</b></div>
+          <div>
+            <div class="cs-lab">Built with</div>
+            <div class="tags">{c.stack.map((s) => <span>{s}</span>)}</div>
+          </div>
+          <a class="b b2" href={c.url} target="_blank" rel="noopener">
+            <span>Visit live site</span><Icon name="arrow-up-right" />
+          </a>
+        </aside>
+
+        <div class="cs-main">
+          {c.sections.map((sec) => (
+            <>
+              <h2>{sec.heading}</h2>
+              {sec.body.map((p) => <p>{p}</p>)}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul>
+                  {sec.bullets.map((b) => <li><Icon name="check" />{b}</li>)}
+                </ul>
+              )}
+            </>
+          ))}
+
+          <div class="cs-results">
+            <h2>What it delivers</h2>
+            <ul>
+              {c.results.map((r) => <li><Icon name="check" />{r}</li>)}
+            </ul>
+          </div>
+
+          <p>
+            <a href="/work/">← Back to all work</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+    <Contact />
+  </div>
+</Base>

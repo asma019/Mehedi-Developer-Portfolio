@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+import { profile, getEmail } from "../data/site";
+import { enc } from "../lib/email";
+
+const emailHex = enc(getEmail());
+---
+
+<a class="cht" href="/#contact" data-mail-link={emailHex} aria-label="Email Mehedi Hasan">
+  <span class="chf">
+    <img src={profile.avatar} alt="" width="48" height="48" loading="lazy" />
+    <i><Icon name="mail" /></i>
+  </span>
+  <span class="chx">
+    <b>Email Me</b>
+    <small data-mail>{emailHex}</small>
+  </span>
+</a>

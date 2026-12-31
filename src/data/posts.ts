@@ -239,7 +239,7 @@ export const posts: Post[] = [
     body: [
       {
         type: "p",
-        text: "DNS is the invisible layer of every website and every mailbox, and it is the layer people touch least, understand least, and break most expensively. I built [Tools.BD](/case/tools-bd/) mostly out of my own frustration with the tools I kept reaching for in support tickets. Here is the tour I wish clients could read before they email in.",
+        text: "DNS is the invisible layer of every website and every mailbox, and it is the layer people touch least, understand least, and break most expensively. I built [Tools.BD](/work/tools-bd/) mostly out of my own frustration with the tools I kept reaching for in support tickets. Here is the tour I wish clients could read before they email in.",
       },
       { type: "h2", text: "First: which nameservers, then which records" },
       {

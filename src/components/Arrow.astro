@@ -1,0 +1,12 @@
+---
+// Two stacked arrows: on hover the old arrow exits right and the next enters
+// from the left. Works inside any <a>, <button> or .b.
+import Icon from "./Icon.astro";
+type Props = { name?: string };
+const { name = "arrow-right" } = Astro.props;
+---
+
+<span class="ar" aria-hidden="true">
+  <Icon name={name} />
+  <Icon name={name} />
+</span>

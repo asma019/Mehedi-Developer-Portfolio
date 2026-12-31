@@ -1,5 +1,5 @@
-# Render blueprint — deploy as a Node web service (runs server.js,
-# which serves dist/ and handles /api/contact over SMTP).
+# Render blueprint - deploys as a Node web service (server.mjs serves dist/
+# and handles POST /api/contact over SMTP or Resend).
 # Docs: https://render.com/docs/blueprint-spec
 services:
   - type: web
@@ -7,21 +7,21 @@ services:
     runtime: node
     plan: free
     buildCommand: npm ci && npm run build
-    startCommand: node server.js
+    startCommand: node server.mjs
     envVars:
       - key: NODE_VERSION
-        value: 20.19.0
-      - key: VITE_SITE_URL
-        sync: false
+        value: 22
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
         sync: false
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
         sync: false
-      - key: SMTP_SECURE
+      - key: RESEND_API_KEY
         sync: false
       - key: MAIL_FROM
         sync: false

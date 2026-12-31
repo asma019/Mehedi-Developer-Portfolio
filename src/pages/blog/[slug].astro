@@ -1,0 +1,130 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Words from "../../components/Words.astro";
+import Contact from "../../components/Contact.astro";
+import { posts, type Block } from "../../data/posts";
+import { profile } from "../../data/site";
+import { formatDate } from "../../lib/text";
+import { esc, inlineMd } from "../../lib/md";
+import { blogPost, breadcrumb } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+
+type Rendered =
+  | { kind: "h2"; id: string; html: string }
+  | { kind: "p"; html: string }
+  | { kind: "quote"; html: string }
+  | { kind: "list"; items: string[] }
+  | { kind: "code"; text: string };
+
+const toc: { id: string; text: string }[] = [];
+let hc = 0;
+const rendered: Rendered[] = post.body.map((b: Block): Rendered => {
+  if (b.type === "h2") {
+    const id = `sec-${++hc}`;
+    toc.push({ id, text: b.text });
+    return { kind: "h2", id, html: esc(b.text) };
+  }
+  if (b.type === "p") return { kind: "p", html: inlineMd(b.text) };
+  if (b.type === "quote") return { kind: "quote", html: inlineMd(b.text) };
+  if (b.type === "list") return { kind: "list", items: b.items.map(inlineMd) };
+  return { kind: "code", text: b.text };
+});
+
+const canonical = `/blog/${post.slug}/`;
+const ogImage = `/img/og/${post.slug}.jpg`;
+// Keep the <title> under ~60 characters: long titles fall back to their lead clause.
+const pageTitle =
+  post.title.length > 58 ? `${post.title.split(":")[0]} - Mehedi Hasan` : `${post.title} - Mehedi Hasan`;
+
+const jsonLd = [
+  blogPost(post),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Notes", path: "/blog/" },
+    { name: post.title, path: canonical },
+  ]),
+];
+
+const article = {
+  published: `${post.date}T00:00:00+06:00`,
+  modified: `${post.date}T00:00:00+06:00`,
+  section: post.tags[0] ?? "Notes",
+  tags: post.tags,
+};
+---
+
+<Base
+  title={pageTitle}
+  description={post.excerpt}
+  canonical={canonical}
+  active="notes"
+  ogType="article"
+  image={ogImage}
+  imageAlt={`${post.title} - note by Mehedi Hasan`}
+  article={article}
+  jsonLd={jsonLd}
+>
+  <section class="ph">
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><a href="/blog/">Notes</a><i>/</i><span aria-current="page">{post.title}</span>
+        </nav>
+        <h1 class="bw"><Words text={post.title} /></h1>
+        <div class="ameta">
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <i></i>
+          <span>{post.readingTime} read</span>
+          <i></i>
+          <span class="tags">{post.tags.map((t) => <span>{t}</span>)}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <section class="sec">
+      <div class="art-grid">
+        <article class="art-body">
+          {rendered.map((b) => {
+            if (b.kind === "h2") return <h2 id={b.id} set:html={b.html} />;
+            if (b.kind === "p") return <p set:html={b.html} />;
+            if (b.kind === "quote") return <blockquote set:html={b.html} />;
+            if (b.kind === "list") return <ul>{b.items.map((it) => <li set:html={it} />)}</ul>;
+            return <pre><code>{b.text}</code></pre>;
+          })}
+
+          <div class="art-foot">
+            <div class="byline">
+              <img src={profile.avatar} alt="" width="50" height="50" loading="lazy" />
+              <div>
+                <b>{profile.name}</b>
+                <small>{profile.role}</small>
+              </div>
+            </div>
+            <a class="back" href="/blog/"><Icon name="arrow-right" />All notes</a>
+          </div>
+        </article>
+
+        {toc.length > 0 && (
+          <aside class="toc" data-toc aria-label="On this page">
+            <p>On this page</p>
+            <ol>
+              {toc.map((t) => (
+                <li><a href={`#${t.id}`}>{t.text}</a></li>
+              ))}
+            </ol>
+          </aside>
+        )}
+      </div>
+    </section>
+
+    <div class="sp"></div>
+    <Contact />
+  </div>
+</Base>

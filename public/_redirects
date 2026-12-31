@@ -1,0 +1,5 @@
+# Cloudflare Pages / Netlify redirects
+# Old SPA used /case/<slug>/ for case studies; the new site serves them at /work/<slug>/
+/case/tools-bd/ /work/tools-bd/ 301
+/case/tools-bd /work/tools-bd/ 301
+/case/* /work/:splat 301

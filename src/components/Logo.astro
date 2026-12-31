@@ -1,0 +1,47 @@
+---
+// mehedi hasan mark: an M and an H that share one stem (one person who builds
+// and supports) with an aqua crossbar as the signature. Navy tile on light
+// surfaces, blue gradient tile on dark ones.
+type Props = { size?: number; tone?: "navy" | "blue"; class?: string };
+const { size = 34, tone = "navy", class: cls = "" } = Astro.props;
+const uid = "lg" + Math.random().toString(36).slice(2, 8);
+---
+
+<span
+  class:list={["lm", cls]}
+  style={`width:${size}px;height:${size}px;display:inline-flex;flex:none`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 64 64" width={size} height={size} focusable="false">
+    <defs>
+      {tone === "navy" ? (
+        <linearGradient id={uid} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#17295f"></stop>
+          <stop offset="1" stop-color="#0a1438"></stop>
+        </linearGradient>
+      ) : (
+        <linearGradient id={uid} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4b8bff"></stop>
+          <stop offset="0.55" stop-color="#155cee"></stop>
+          <stop offset="1" stop-color="#0f4fd8"></stop>
+        </linearGradient>
+      )}
+    </defs>
+    <rect width="64" height="64" rx="16" fill={`url(#${uid})`}></rect>
+    <rect
+      x="0.75"
+      y="0.75"
+      width="62.5"
+      height="62.5"
+      rx="15.25"
+      fill="none"
+      stroke="#fff"
+      stroke-opacity={tone === "navy" ? "0.16" : "0.3"}
+      stroke-width="1.5"></rect>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 46.8V17.6l8.75 14.6 8.75-14.6v29.2" stroke="#fff" stroke-width="6.1"></path>
+      <path d="M32.2 32.6h17.3" stroke={tone === "navy" ? "#3fd0d9" : "#a5f0f3"} stroke-width="6.1"></path>
+      <path d="M49.5 46.8V17.6" stroke="#fff" stroke-width="6.1"></path>
+    </g>
+  </svg>
+</span>

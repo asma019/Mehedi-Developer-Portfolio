@@ -1,4 +1,6 @@
 # robots.txt - mehedims.com
+# AI overview: https://mehedims.com/llms.txt
+# Full content for AI assistants: https://mehedims.com/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -28,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://mehedims.com/sitemap.xml
+Sitemap: https://mehedims.com/sitemap-index.xml

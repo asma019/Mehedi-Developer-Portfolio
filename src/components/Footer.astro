@@ -1,0 +1,90 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { profile, footer, socials, getEmail } from "../data/site";
+import { enc } from "../lib/email";
+
+const emailHex = enc(getEmail());
+const year = new Date().getFullYear();
+const word = "Mehedi Hasan";
+---
+
+<footer class="site" id="footer">
+  <div class="ft">
+    <div class="fk4">
+      <a href="/#contact" data-mail-link={emailHex}>
+        <Icon name="mail" />
+        <span>
+          <small>Email</small>
+          <b data-mail>{emailHex}</b>
+        </span>
+      </a>
+      <a href={`tel:${profile.phoneHref}`}>
+        <Icon name="phone" />
+        <span>
+          <small>Phone · Khulna, Bangladesh (GMT+6)</small>
+          <b>{profile.phone}</b>
+        </span>
+      </a>
+      <div>
+        <Icon name="pin" />
+        <span>
+          <small>Location</small>
+          <b>Khulna, Bangladesh · remote worldwide</b>
+        </span>
+      </div>
+    </div>
+
+    <div class="fg">
+      <div>
+        <a class="logo" href="/" aria-label="mehedi hasan - home">
+          <Logo size={34} tone="blue" />
+          <span class="wm"><b>mehedi</b> <span>hasan</span><i aria-hidden="true"></i></span>
+        </a>
+        <p>{footer.blurb}</p>
+        <a class="b cv" href={profile.cv} download>
+          <Icon name="download" />
+          <span>Download CV (PDF)</span>
+        </a>
+      </div>
+
+      {footer.columns.map((col) => (
+        <div>
+          <h3><button type="button" disabled>{col.title}</button></h3>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class={l.external ? "ext" : undefined}
+                  target={l.external ? "_blank" : undefined}
+                  rel={l.external ? "noopener" : undefined}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="fb">
+      <span>© {year} <b>Mehedi Hasan</b>. All rights reserved.</span>
+      <span class="fb-mid">Built with Astro. No trackers, no bloat.</span>
+      <div class="soc">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+            <img src={`/soc/${s.icon}-w.svg`} alt="" width="20" height="20" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="giant" aria-hidden="true">
+    {word.split("").map((ch, i) => (
+      <span style={`--i:${i}`}>{ch === " " ? "\u00A0" : ch}</span>
+    ))}
+  </div>
+</footer>

@@ -1,54 +1,53 @@
 /**
- * Sends the contact email over SMTP with nodemailer.
- * Config: SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_SECURE /
- *         MAIL_FROM / MAIL_TO   (see .env.example)
+ * Sends a contact enquiry over SMTP with nodemailer.
+ * Config (env): SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS,
+ *               MAIL_FROM, MAIL_TO   (see .env.example)
  *
- * Used on Vercel, Netlify, Render and Heroku.
+ * Works on the Node server (`npm start`), Netlify Functions and Vercel.
+ * Cloudflare Pages Functions cannot open raw SMTP sockets - use Resend there.
  */
 import nodemailer from "nodemailer";
+import { buildEnquiryEmail } from "./email-template.mjs";
 
-/** @param {string} text */
-const esc = (text) =>
-  String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** @param {Record<string, string | undefined>} [env] */
+export function smtpConfigured(env = process.env) {
+  return Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
+}
 
 /**
- * @param {{ name: string, email: string, message: string }} m
+ * @param {{ name: string, email: string, need?: string, message: string }} m
+ * @param {Record<string, string | undefined>} [env]
  */
-export async function sendViaSmtp({ name, email, message }) {
-  const {
-    SMTP_HOST,
-    SMTP_PORT,
-    SMTP_USER,
-    SMTP_PASS,
-    SMTP_SECURE,
-    MAIL_FROM,
-    MAIL_TO,
-  } = process.env;
+export async function sendViaSmtp(m, env = process.env) {
+  const host = env.SMTP_HOST;
+  const port = Number(env.SMTP_PORT) || 587;
+  const user = env.SMTP_USER;
+  const pass = env.SMTP_PASS;
 
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    throw new Error("SMTP is not configured (SMTP_HOST / SMTP_USER / SMTP_PASS)");
+  if (!host || !user || !pass) {
+    const err = new Error("SMTP is not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASS.");
+    err.code = "MAIL_NOT_CONFIGURED";
+    throw err;
   }
 
+  const secure = env.SMTP_SECURE === "true" || (env.SMTP_SECURE === undefined && port === 465);
+
   const transport = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(SMTP_PORT) || 587,
-    secure: SMTP_SECURE === "true",
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
 
-  const subject = `Portfolio contact from ${name}`;
-  const text = `${message}\n\n- ${name} (${email})`;
-  const html = `
-    <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px">
-      <h2 style="margin:0 0 12px">New portfolio message</h2>
-      <p style="margin:0 0 12px"><strong>From:</strong> ${esc(name)} &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;</p>
-      <p style="white-space:pre-wrap;line-height:1.6;margin:0">${esc(message)}</p>
-    </div>`;
+  const { subject, text, html } = buildEnquiryEmail(m);
 
   await transport.sendMail({
-    from: MAIL_FROM || SMTP_USER,
-    to: MAIL_TO || SMTP_USER,
-    replyTo: `${name} <${email}>`,
+    from: env.MAIL_FROM || `Portfolio <${user}>`,
+    to: env.MAIL_TO || "hello@mehedims.com",
+    replyTo: `${m.name} <${m.email}>`,
     subject,
     text,
     html,

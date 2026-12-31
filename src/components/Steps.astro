@@ -1,0 +1,17 @@
+---
+// Auto-advancing five-step process (see scripts/steps.ts).
+import Icon from "./Icon.astro";
+import { process } from "../data/site";
+---
+
+<div class="steps">
+  <div class="pr" data-steps="3200" style="--d:3.2s" role="group" aria-label="How I work - five steps">
+    {process.steps.map((s, i) => (
+      <button type="button" class={i === 0 ? "on" : undefined} aria-pressed={i === 0 ? "true" : "false"}>
+        <Icon name={s.icon} />
+        <b>{s.title}</b>
+        <span class="st">{s.text}</span>
+      </button>
+    ))}
+  </div>
+</div>

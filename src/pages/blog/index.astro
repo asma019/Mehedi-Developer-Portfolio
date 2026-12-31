@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Words from "../../components/Words.astro";
+import PostCard from "../../components/PostCard.astro";
+import Contact from "../../components/Contact.astro";
+import { writing } from "../../data/site";
+import { posts } from "../../data/posts";
+import { blogCollection, breadcrumb } from "../../lib/schema";
+
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const description =
+  "Notes by Mehedi Hasan on WordPress performance, hosting, DNS and support - practical write-ups from real audits and support tickets.";
+
+const jsonLd = [
+  blogCollection(),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Notes", path: "/blog/" },
+  ]),
+];
+---
+
+<Base
+  title="Notes - Mehedi Hasan | WordPress, Hosting & Support"
+  description={description}
+  imageAlt="Notes by Mehedi Hasan on WordPress, hosting and support"
+  active="notes"
+  jsonLd={jsonLd}
+>
+  <section class="ph">
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><span aria-current="page">Notes</span>
+        </nav>
+        <h1 class="bw"><Words text={writing.title} /></h1>
+        <p>{writing.sub}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <section class="sec">
+      <div class="posts">
+        {sorted.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+
+    <div class="sp"></div>
+    <Contact />
+  </div>
+</Base>

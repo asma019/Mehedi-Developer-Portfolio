@@ -1,0 +1,22 @@
+---
+import Arrow from "./Arrow.astro";
+import type { Post } from "../data/posts";
+import { formatDate } from "../lib/text";
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<article class="post rv">
+  <div class="pm">
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+    <i></i>
+    <span>{post.readingTime} read</span>
+  </div>
+  <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+  <p>{post.excerpt}</p>
+  <div class="tags">{post.tags.map((t) => <span>{t}</span>)}</div>
+  <span class="km">Read note<Arrow /></span>
+</article>

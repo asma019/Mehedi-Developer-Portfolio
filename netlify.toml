@@ -1,3 +1,5 @@
+# Netlify config - static Astro build + the /api/contact function.
+# Cloudflare Pages ignores this file; Vercel uses api/contact.js instead.
 [build]
   command = "npm run build"
   publish = "dist"
@@ -6,19 +8,25 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Expose the function at /api/contact (same path as every other platform)
+# Expose the function at the same path every other backend uses.
 [[redirects]]
   from = "/api/contact"
   to = "/.netlify/functions/contact"
   status = 200
   force = true
 
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+# Old URLs (kept in sync with public/_redirects)
+[[redirects]]
+  from = "/case/tools-bd/"
+  to = "/work/tools-bd/"
+  status = 301
 
-[[headers]]
-  for = "/*.(png|jpg|webp|svg|woff2|pdf)"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+[[redirects]]
+  from = "/case/tools-bd"
+  to = "/work/tools-bd/"
+  status = 301
+
+[[redirects]]
+  from = "/case/*"
+  to = "/work/:splat"
+  status = 301

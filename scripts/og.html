@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  OG image template (1200 x 630).
+  Copy into dist/ and open with query params, then crop the top 1200 x 630
+  region (the stage scales to fit the viewport width, so any window works):
+    _og.html?mode=case&pill=...&title=...&tag=...&sub=...&chips=a,b,c
+  mode: empty (home), "case", "note". title accepts <b> for a blue highlight.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{background:#fff;overflow:hidden}
+body{width:100vw;height:100vh;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:#15171c}
+.og{position:absolute;top:0;left:0;transform-origin:0 0;width:1200px;height:630px;padding:48px 56px 44px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#1b6fe0,#8cc6fb 34%,#d9edff 66%,#fff 97%);overflow:hidden}
+.og:after{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff55 1.2px,transparent 1.6px) 0 0/14px 14px;-webkit-mask:linear-gradient(transparent 55%,#000 100%);mask:linear-gradient(transparent 55%,#000 100%);pointer-events:none}
+.frame{position:absolute;inset:22px;border:1.5px solid #ffffff8c;border-radius:10px;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px;font-size:29px;letter-spacing:-.04em;font-weight:500}
+.brand b{font-weight:650}.brand span{color:#3c4a66;font-weight:500}
+.brand i{display:inline-block;width:.19em;height:.19em;border-radius:2px;background:#2bb9c4;margin-left:.12em}
+.brand svg.lm{width:50px;height:50px;flex:none}
+.top small{font-size:20px;font-weight:500;color:#1d2c4a;background:#ffffff8c;box-shadow:inset 0 0 0 1px #ffffffa6;border-radius:5px;padding:7px 14px}
+.mid{position:relative;z-index:1}
+.pill{display:inline-block;background:#ffffffa6;box-shadow:inset 0 0 0 1px #ffffff90;border-radius:5px;padding:7px 15px;font-size:20px;font-weight:500;margin-bottom:16px}
+h1{font-size:74px;line-height:1.06;letter-spacing:-.048em;font-weight:600;max-width:1000px;text-wrap:balance}
+h1 b{color:#155cee;font-weight:600}
+.og.note h1,.og.case h1{font-size:60px;line-height:1.1}
+.bot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;font-size:22px;font-weight:500;color:#1d2533}
+.chips{display:flex;gap:8px}
+.chips i{font-style:normal;background:#fff;box-shadow:0 0 0 1px #d9e3f3;border-radius:5px;padding:6px 12px;font-size:18px;color:#34405a}
+</style></head>
+<body>
+<div class="og" id="og">
+  <div class="frame"></div>
+  <div class="top">
+    <div class="brand">
+      <svg class="lm" viewBox="0 0 64 64"><defs><linearGradient id="nv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17295f"/><stop offset="1" stop-color="#0a1438"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#nv)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 46.8V17.6l8.75 14.6 8.75-14.6v29.2" stroke="#fff" stroke-width="6.1"/><path d="M32.2 32.6h17.3" stroke="#3fd0d9" stroke-width="6.1"/><path d="M49.5 46.8V17.6" stroke="#fff" stroke-width="6.1"/></g></svg>
+      <span><b>mehedi</b> <span>hasan</span><i></i></span>
+    </div>
+    <small id="tag"></small>
+  </div>
+  <div class="mid">
+    <span class="pill" id="pill"></span>
+    <h1 id="title"></h1>
+  </div>
+  <div class="bot">
+    <span id="sub"></span>
+    <span class="chips" id="chips"></span>
+  </div>
+</div>
+<script>
+document.getElementById('og').style.transform = 'scale(' + (innerWidth / 1200) + ')';
+const q = new URLSearchParams(location.search);
+const og = document.getElementById("og");
+og.className = "og " + (q.get("mode") || "case");
+document.getElementById("title").innerHTML = q.get("title") || "";
+document.getElementById("pill").textContent = q.get("pill") || "";
+document.getElementById("tag").textContent = q.get("tag") || "mehedims.com";
+document.getElementById("sub").textContent = q.get("sub") || "";
+document.getElementById("chips").innerHTML = (q.get("chips") || "").split(",").filter(Boolean).map(c => `<i>${c}</i>`).join("");
+</script>
+</body></html>

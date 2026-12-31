@@ -1,0 +1,593 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Arrow from "../components/Arrow.astro";
+import Logo from "../components/Logo.astro";
+import Words from "../components/Words.astro";
+import PostCard from "../components/PostCard.astro";
+import Contact from "../components/Contact.astro";
+import {
+  hero,
+  stats,
+  statement,
+  marquee,
+  servicesIntro,
+  services,
+  servicesCta,
+  featured,
+  workIntro,
+  projects,
+  banner,
+  about,
+  process,
+  stack,
+  experience,
+  education,
+  writing,
+  faq,
+  profile,
+  getEmail,
+} from "../data/site";
+import { posts } from "../data/posts";
+import { parseHl, statementSegments } from "../lib/text";
+import { enc } from "../lib/email";
+import { person, website, profilePage, faqPage, servicesList } from "../lib/schema";
+import { arts } from "../lib/arts";
+import Steps from "../components/Steps.astro";
+
+const emailHex = enc(getEmail());
+const homeProjects = projects.filter((p) => !p.featured);
+const techSrc = (icon: string) => `/tech/${icon}.${["litespeed", "whmcs"].includes(icon) ? "png" : "svg"}`;
+
+const tMarquee = parseHl(marquee.title);
+const tServices = parseHl(servicesIntro.title);
+const tWork = parseHl(workIntro.title);
+const tAbout = parseHl(about.title);
+const tStack = parseHl(stack.title);
+const segs = statementSegments(statement.text);
+
+const INNER_ANGLES = [-45, 135];
+const OUTER_ANGLES = [-78, 12, 102, 198];
+
+const jsonLd = [person(), website(), profilePage(), faqPage(), servicesList()];
+---
+
+<Base active="home" jsonLd={jsonLd}>
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero">
+    <canvas class="sky" data-sky aria-hidden="true"></canvas>
+    <div class="hc">
+      <span class="pill hp">
+        <span class="rt2" data-swap={JSON.stringify(hero.swaps)} data-swap-ms="3200">
+          <span>{hero.swaps[0]}</span>
+        </span>
+      </span>
+
+      <h1>
+        <span class="bw l1">
+          {hero.line1.split(" ").map((w, i) => (
+            <Fragment><span class="wd" style={`--i:${i}`}>{w}</span>{" "}</Fragment>
+          ))}
+        </span>
+        <span class="l2">
+          <b class="rot" data-swap={JSON.stringify(hero.rotating)}>
+            <span>{hero.rotating[0]}</span>
+          </b>
+        </span>
+      </h1>
+
+      <p>{hero.sub}</p>
+
+      <div class="ct">
+        <a class="b b1 shm" href={hero.primaryCta.href}>
+          <span>{hero.primaryCta.label}</span><Arrow />
+        </a>
+        <a class="b b2" href={hero.secondaryCta.href}>
+          <span>{hero.secondaryCta.label}</span><Arrow />
+        </a>
+      </div>
+      <p class="note">{hero.note}</p>
+      <div class="hlinks">
+        {hero.links.map((l) => (
+          <a
+            href={l.href}
+            target={l.external ? "_blank" : undefined}
+            rel={l.external ? "noopener" : undefined}
+            download={!l.external && l.label.startsWith("Download") ? "" : undefined}
+          >
+            {l.external ? (
+              <img src={`/soc/${l.icon}-d.svg`} alt="" width="15" height="15" loading="lazy" />
+            ) : (
+              <Icon name={l.icon} />
+            )}
+            {l.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <div class="sp"></div>
+
+    <!-- ══════════════ STATS ══════════════ -->
+    <section class="sec" aria-label="Key numbers">
+      <div class="stats">
+        {stats.map((s) => (
+          <div>
+            <strong data-count>{s.value}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ══════════════ STATEMENT ══════════════ -->
+    <section class="sec dots" aria-label="What I believe">
+      <div class="pad">
+        <p class="big">
+          {segs.map((seg) =>
+            seg.bold ? (
+              <b>
+                {seg.words.map((w) => <Fragment><span class="lw">{w}</span>{" "}</Fragment>)}
+              </b>
+            ) : (
+              <Fragment>
+                {seg.words.map((w) => <Fragment><span class="lw">{w}</span>{" "}</Fragment>)}
+              </Fragment>
+            ),
+          )}
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════ TECH MARQUEE ══════════════ -->
+    <section class="sec" aria-label="Technologies">
+      <div class="pad trust">
+        <h2 class="bw">
+          <Words text={tMarquee.before} />
+          <span class="hl"><Words text={tMarquee.hl} from={tMarquee.beforeCount} /></span>
+        </h2>
+        <div class="mq" data-marquee>
+          <ul>
+            {[...marquee.items, ...marquee.items].map((t, i) => (
+              <li aria-hidden={i >= marquee.items.length ? "true" : undefined}>
+                <span class="tl">
+                  <img src={techSrc(t.icon)} alt="" width="22" height="22" loading="lazy" decoding="async" />
+                  {t.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ SERVICES ══════════════ -->
+    <section class="sec" id="services">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{servicesIntro.eyebrow}</span>
+          <h2 class="bw">
+            <Words text={tServices.before} />
+            <span class="hl"><Words text={tServices.hl} from={tServices.beforeCount} /></span>{" "}
+            <Words text={tServices.after} from={tServices.beforeCount + tServices.hlCount} />
+          </h2>
+          <p>{servicesIntro.sub}</p>
+        </div>
+      </div>
+      <div class="g3">
+        {services.map((s) => (
+          <a class="cell rv" id={`svc-${s.id}`} href={`/services/${s.id}/`}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="km">Know more<Arrow /></span>
+            <div class="art" aria-hidden="true" data-art set:html={arts[s.id]} />
+          </a>
+        ))}
+        <div class="cell cta rv" data-glow>
+          <h3>{servicesCta.title}</h3>
+          <p>{servicesCta.text}</p>
+          <a class="b b1" href={servicesCta.cta.href}><span>{servicesCta.cta.label}</span><Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ FEATURED PROJECT ══════════════ -->
+    <section class="sec" aria-labelledby="featured-title">
+      <div class="cs2">
+        <div class="tx">
+          <span class="eb">{featured.eyebrow}</span>
+          <h2 class="bw" id="featured-title"><Words text={featured.title} /></h2>
+          <p>{featured.text}</p>
+          <div class="tags">
+            {featured.tags.map((t) => <span>{t}</span>)}
+          </div>
+          <div class="cta-row">
+            <a class="b b1" href={featured.primary.href} target="_blank" rel="noopener">
+              <span>{featured.primary.label}</span><Icon name="arrow-up-right" />
+            </a>
+            <a class="b b2" href={featured.secondary.href}>
+              <span>{featured.secondary.label}</span><Arrow />
+            </a>
+          </div>
+        </div>
+        <div class="feed">
+          <div class="win-wrap rv">
+            <div class="win">
+              <div class="chrome">
+                <span class="dots3"><i></i><i></i><i></i></span>
+                <span class="url"><Icon name="lock" />{featured.domain}</span>
+                <span class="spacer"></span>
+              </div>
+              <img
+                src={featured.shot}
+                alt={featured.shotAlt}
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="win-note"><i></i>Live at {featured.domain}</span>
+          </div>
+        </div>
+      </div>
+      <ul class="cf">
+        {featured.features.map((f) => (
+          <li>
+            <Icon name={f.icon} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ SELECTED WORK ══════════════ -->
+    <section class="sec" id="work">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{workIntro.eyebrow}</span>
+          <h2 class="bw">
+            <Words text={tWork.before} />
+            <span class="hl"><Words text={tWork.hl} from={tWork.beforeCount} /></span>
+            <Words text={tWork.after} from={tWork.beforeCount + tWork.hlCount} />
+          </h2>
+          <p>{workIntro.sub}</p>
+        </div>
+      </div>
+      <div class="wg">
+        {homeProjects.map((p) => (
+          <article class="wk rv">
+            <a class="shot" href={p.link} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src={p.shot} alt={p.name} width="1280" height="800" loading="lazy" decoding="async" />
+            </a>
+            <div class="meta"><b>{p.category}</b><i></i><span>{p.year}</span></div>
+            <h3><a href={p.link} target="_blank" rel="noopener">{p.name}</a></h3>
+            <p class="kind">{p.kind}</p>
+            <p>{p.description}</p>
+            <div class="tags">
+              {p.tags.slice(0, 3).map((t) => <span>{t}</span>)}
+            </div>
+            <div class="foot">
+              <a class="visit" href={p.link} target="_blank" rel="noopener" aria-label={`Visit ${p.name} (opens in a new tab)`}>
+                Visit site<Icon name="arrow-up-right" />
+              </a>
+              {p.caseSlug && <a class="case-link" href={`/work/${p.caseSlug}/`} aria-label={`Read the ${p.name} case study`}>Case study →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="work-more">
+        <p>{workIntro.more}</p>
+        <a class="b b3" href="/work/"><span>See all work</span><Arrow /></a>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ BANNER ══════════════ -->
+    <section class="sec phc" data-glow aria-labelledby="banner-title">
+      <div class="phx">
+        <h2 class="bw" id="banner-title"><Words text={banner.title} /></h2>
+        <p>{banner.text}</p>
+        <a class="b shm b1" href={banner.cta.href}><span>{banner.cta.label}</span><Arrow /></a>
+      </div>
+      <div class="phi">
+        <div class="ph-img">
+          <img src={profile.photo} alt="Mehedi Hasan" width="800" height="800" loading="lazy" decoding="async" />
+        </div>
+        <span><b>{banner.badge.name}</b><small>{banner.badge.role}</small></span>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ ABOUT ══════════════ -->
+    <section class="sec about" id="about">
+      <div class="sl about-sl">
+        <div class="tx">
+          <span class="eb">{about.eyebrow}</span>
+          <h2 class="bw">
+            <Words text={tAbout.before} />
+            <span class="hl"><Words text={tAbout.hl} from={tAbout.beforeCount} /></span>
+          </h2>
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+          <div class="facts">
+            {about.facts.map((f) => (
+              <div><span>{f.label}</span><b>{f.value}</b></div>
+            ))}
+          </div>
+          <div class="cta-row">
+            <a class="b b3" href={profile.cv} download><Icon name="download" /><span>Download CV</span></a>
+            <a class="b b2" href="/#contact" data-mail-link={emailHex}><span>Email me</span><Arrow /></a>
+          </div>
+        </div>
+        <div class="csc">
+          <div class="ac rv">
+            <header>
+              <span class="av"><img src={profile.avatar} alt="" width="46" height="46" loading="lazy" /></span>
+              <div>
+                <b>{profile.name}</b>
+                <small>{profile.role}</small>
+              </div>
+              <span class="status"><i></i>{about.card.status}</span>
+            </header>
+            <ul>
+              {about.card.rows.map((r) => (
+                <li>
+                  <span class="ib"><Icon name={r.icon} /></span>
+                  <span>
+                    <small>{r.label}</small>
+                    <b>{r.value}</b>
+                    <small>{r.note}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div class="foot">
+              <span>4+ years · 15+ projects</span>
+              <a href={profile.cv} download><Icon name="download" />Download CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ PROCESS ══════════════ -->
+    <section class="sec" id="process">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{process.eyebrow}</span>
+          <h2 class="bw"><Words text={process.title} /></h2>
+          <p>{process.sub}</p>
+        </div>
+        <Steps />
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ STACK: orbit + tool wall ══════════════ -->
+    <section class="sec" id="stack">
+      <div class="sl stack-sl">
+        <div class="tx dots">
+          <span class="eb">{stack.eyebrow}</span>
+          <h2 class="bw">
+            <Words text={tStack.before} />
+            <span class="hl"><Words text={tStack.hl} from={tStack.beforeCount} /></span>{" "}
+            <Words text={tStack.after} from={tStack.beforeCount + tStack.hlCount} />
+          </h2>
+          <p>{stack.sub}</p>
+          <div class="cta-row">
+            <a class="b b3" href={stack.cta.href}><span>{stack.cta.label}</span><Arrow /></a>
+          </div>
+        </div>
+
+        <div class="stack-right" data-orbit>
+          <div class="tabs" role="tablist" aria-label="Stack areas">
+            {stack.tabs.map((t, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`stack-tab-${i}`}
+                aria-controls={`stack-panel-${i}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+                data-caption={t.caption}
+              >
+                {t.name}
+              </button>
+            ))}
+          </div>
+          <div class="obb">
+            <div class="orb2" aria-hidden="true">
+              <span class="rg r1"></span>
+              <span class="rg r2"></span>
+              <span class="rg r3"></span>
+              <div class="oc2"><Logo size={34} tone="navy" class="oc-logo" /></div>
+              {stack.tabs.map((t, i) => (
+                <div class="oset" data-set hidden={i !== 0}>
+                  <ul class="o1">
+                    {t.inner.map((icon, n) => (
+                      <li style={`--a:${INNER_ANGLES[n]}deg`}>
+                        <div>
+                          <span class="nd">
+                            <img src={techSrc(icon)} alt="" width="24" height="24" loading="lazy" />
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul class="o2">
+                    {t.outer.map((icon, n) => (
+                      <li style={`--a:${OUTER_ANGLES[n]}deg`}>
+                        <div>
+                          <span class="nd">
+                            <img src={techSrc(icon)} alt="" width="29" height="29" loading="lazy" />
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p class="ocap" aria-live="polite">{stack.tabs[0].caption}</p>
+            <div class="onms">
+              {stack.tabs.map((t, i) => (
+                <div class="onm" data-names class={i === 0 ? undefined : "gone"}>
+                  {t.names.map((n) => <span>{n}</span>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="tgr" aria-label="Tools I work with">
+        {stack.wall.map((t) => (
+          <li>
+            <img src={techSrc(t.icon)} alt="" width="20" height="20" loading="lazy" />
+            <span>{t.name}</span>
+          </li>
+        ))}
+        <li>
+          <a href={profile.cv} download><span>Download CV</span><Icon name="arrow-right" /></a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ EXPERIENCE ══════════════ -->
+    <section class="sec" id="experience">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{experience.eyebrow}</span>
+          <h2 class="bw"><Words text={experience.title} /></h2>
+          <p>{experience.sub}</p>
+        </div>
+      </div>
+      <div class="xp">
+        {experience.items.map((job) => (
+          <article class="xp-row rv">
+            <div class="xp-side">
+              <span class="xp-logo"><img src={job.logo} alt={job.logoAlt} width="120" height="60" loading="lazy" /></span>
+              <span class="xp-period">{job.period}</span>
+              {job.current && <span class="pill-now"><i></i>Current</span>}
+            </div>
+            <div class="xp-main">
+              <h3>{job.role}</h3>
+              <p class="co">{job.company}</p>
+              <p>{job.summary}</p>
+              <ul>
+                {job.points.map((pt) => (
+                  <li><Icon name="check" />{pt}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ EDUCATION ══════════════ -->
+    <section class="sec" id="education">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{education.eyebrow}</span>
+          <h2 class="bw"><Words text={education.title} /></h2>
+        </div>
+      </div>
+      <div class="edu">
+        <div class="rv">
+          <span class="ib"><Icon name={education.degree.icon} /></span>
+          <p class="lab">{education.degree.label}</p>
+          <h3>{education.degree.degree}</h3>
+          <p class="sub">{education.degree.school}</p>
+          <p class="per">{education.degree.period}</p>
+          <div class="chips">
+            {education.degree.courses.map((c) => <span>{c}</span>)}
+          </div>
+        </div>
+        <div class="rv">
+          <span class="ib"><Icon name={education.certification.icon} /></span>
+          <p class="lab">{education.certification.label}</p>
+          <h3>{education.certification.title}</h3>
+          <p class="sub">{education.certification.authority}</p>
+          <p class="per">{education.certification.period}</p>
+          <p>{education.certification.note}</p>
+        </div>
+        <div class="rv">
+          <span class="ib"><Icon name={education.languages.icon} /></span>
+          <p class="lab">{education.languages.label}</p>
+          <div class="langs">
+            {education.languages.items.map((l) => (
+              <div><b>{l.name}</b><small>{l.level}</small></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ NOTES ══════════════ -->
+    <section class="sec" id="notes">
+      <div class="pad">
+        <div class="hd">
+          <span class="eb">{writing.eyebrow}</span>
+          <h2 class="bw"><Words text={writing.title} /></h2>
+          <p>{writing.sub}</p>
+        </div>
+      </div>
+      <div class="posts">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="sec" id="faq">
+      <div class="sl">
+        <div class="tx dots">
+          <span class="eb">{faq.eyebrow}</span>
+          <h2 class="bw"><Words text={faq.title} /></h2>
+          <div class="cta-row">
+            <a class="b b3" href="/#contact" data-mail-link={emailHex}><span>Email me</span><Arrow /></a>
+          </div>
+        </div>
+        <div class="fq" data-faq>
+          {faq.items.map((it, i) => (
+            <div class={i === 0 ? "qa on" : "qa"}>
+              <h3>
+                <button type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`faq-${i}`}>
+                  {it.q}<Icon name="plus" />
+                </button>
+              </h3>
+              <div class="qp" id={`faq-${i}`} inert={i > 0}><div><p>{it.a}</p></div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <Contact />
+  </div>
+</Base>

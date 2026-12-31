@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mehedi Hasan - Curriculum Vitae</title>
+<meta name="author" content="Mehedi Hasan">
+<meta name="description" content="Mehedi Hasan - Web Developer & Support Engineer. CV: frontend, Laravel and Go backends, WordPress performance, hosting operations and technical support.">
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("../../public/fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Figtree";
+    src: url("../../public/fonts/figtree-latin-ext.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: block;
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  :root {
+    --blue: #155cee;
+    --blue2: #0b46c9;
+    --navy: #0d1b52;
+    --ink: #15171c;
+    --body: #2f3542;
+    --mut: #5a606b;
+    --line: #e4e7ec;
+    --line2: #d7e2f4;
+    --soft: #f5f8fd;
+    --aqua: #46cfd6;
+    --tint: #eef4ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { display: block; }
+
+  @page { size: A4; margin: 0; }
+
+  @media screen {
+    html, body { background: #e7edf7; }
+    body { padding: 16px 0 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .page { box-shadow: 0 22px 60px -24px rgba(11, 42, 107, .45); }
+  }
+
+  /* ── Page & frame ─────────────────────────────────────────────── */
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    overflow: hidden;
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+
+  .sheet {
+    position: absolute;
+    inset: 7mm;
+    border: 0.3mm solid var(--line2);
+    border-radius: 2.2mm;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .rivet {
+    position: absolute;
+    width: 3.2mm;
+    height: 3.2mm;
+    border-radius: 50%;
+    background: #fff;
+    border: 0.3mm solid #c9d8f0;
+    z-index: 3;
+  }
+  .rivet.tl { top: 5.4mm; left: 5.4mm; }
+  .rivet.tr { top: 5.4mm; right: 5.4mm; }
+  .rivet.bl { bottom: 5.4mm; left: 5.4mm; }
+  .rivet.br { bottom: 5.4mm; right: 5.4mm; }
+
+  /* ── Mark & wordmark ──────────────────────────────────────────── */
+  .brand { display: flex; align-items: center; gap: 3mm; }
+  .mark { display: block; }
+  .wm {
+    font-size: 14.5pt;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .wm b { font-weight: 650; color: #fff; }
+  .wm span { color: #9aa7c7; }
+  .wm i { display: inline-block; width: 0.19em; height: 0.19em; border-radius: 0.35mm; background: #3fd0d9; margin-left: 0.12em; }
+
+  /* ── Page 1 hero ──────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    flex: none;
+    padding: 7.6mm 11mm 7.2mm;
+    color: #fff;
+    background:
+      radial-gradient(120% 130% at 92% 8%, rgba(75, 139, 255, .55) 0%, rgba(75, 139, 255, 0) 46%),
+      radial-gradient(80% 90% at 0% 100%, rgba(70, 207, 214, .16) 0%, rgba(70, 207, 214, 0) 55%),
+      linear-gradient(128deg, #0a1438 0%, #0d1b55 46%, #12388f 100%);
+    overflow: hidden;
+  }
+  .hero .dots {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgba(255, 255, 255, .13) 0.38mm, transparent 0.48mm) 0 0 / 3.6mm 3.6mm;
+    -webkit-mask-image: linear-gradient(102deg, transparent 6%, #000 78%);
+    mask-image: linear-gradient(102deg, transparent 6%, #000 78%);
+    pointer-events: none;
+  }
+  .hero .sky-line, .mini .sky-line {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0.9mm;
+    background: linear-gradient(90deg, #155cee 0%, #4b8bff 34%, #46cfd6 68%, #dcebff 100%);
+  }
+  .hero > *:not(.dots):not(.sky-line) { position: relative; z-index: 1; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 6mm; }
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.8mm;
+    padding: 1.5mm 3.2mm 1.5mm 2.8mm;
+    border-radius: 99mm;
+    background: rgba(255, 255, 255, .09);
+    border: 0.3mm solid rgba(255, 255, 255, .2);
+    color: rgba(255, 255, 255, .93);
+    font-size: 8pt;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .avail i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0.8mm rgba(74, 222, 128, .2); }
+
+  .hmain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-top: 6.6mm;
+  }
+  .hleft { min-width: 0; }
+  h1 {
+    font-size: 33pt;
+    line-height: 1.02;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  .role {
+    margin-top: 1.8mm;
+    font-size: 13pt;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: #b7d0ff;
+  }
+  .tag { margin-top: 1.2mm; font-size: 9.6pt; font-weight: 400; color: rgba(255, 255, 255, .62); }
+
+  .contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 1.9mm 7mm;
+    margin-top: 5.6mm;
+  }
+  .contact li { display: flex; align-items: center; gap: 1.9mm; font-size: 8.5pt; font-weight: 450; color: rgba(255, 255, 255, .9); white-space: nowrap; }
+  .contact li svg { width: 3.4mm; height: 3.4mm; flex: none; stroke: rgba(255, 255, 255, .68); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .contact a { border-bottom: 0.2mm solid rgba(255, 255, 255, .22); }
+
+  .hphoto { position: relative; flex: none; width: 41mm; height: 41mm; }
+  .hphoto .disc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(160deg, #a9ccff 0%, #dcebff 100%);
+    box-shadow: 0 0 0 0.9mm rgba(255, 255, 255, .16), 0 0 0 1.6mm rgba(255, 255, 255, .1), 0 4mm 9mm -2mm rgba(4, 10, 34, .55);
+  }
+  .hphoto .disc img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .hphoto .tick {
+    position: absolute;
+    right: 0.4mm;
+    bottom: 1.4mm;
+    display: grid;
+    place-items: center;
+    width: 8.2mm;
+    height: 8.2mm;
+    border-radius: 50%;
+    background: #128c4b;
+    border: 0.7mm solid #0d1b55;
+    color: #fff;
+  }
+  .hphoto .tick svg { width: 4mm; height: 4mm; stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Stats strip ──────────────────────────────────────────────── */
+  .stats {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 0.3mm solid var(--line);
+    background: linear-gradient(#f6f9ff, #fff);
+  }
+  .stats li { padding: 3.6mm 5mm 3.4mm; }
+  .stats li + li { border-left: 0.3mm solid var(--line); }
+  .stats b { display: block; font-size: 16.5pt; font-weight: 650; line-height: 1.05; letter-spacing: -0.03em; color: var(--blue); }
+  .stats span { display: block; margin-top: 1.1mm; font-size: 7.9pt; font-weight: 500; color: var(--mut); }
+
+  /* ── Body ─────────────────────────────────────────────────────── */
+  .pbody { flex: 1; min-height: 0; padding: 6mm 11mm 0; display: flex; flex-direction: column; }
+
+  .sec-h { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 3.2mm; }
+  .sec-h i { width: 1.9mm; height: 1.9mm; border-radius: 0.45mm; background: var(--blue); flex: none; }
+  .sec-h h2 {
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+  .sec-h span { flex: 1; height: 0.3mm; background: var(--line); }
+
+  .lead { font-size: 10pt; line-height: 1.55; color: var(--body); }
+  .lead b { font-weight: 600; color: var(--ink); }
+
+  /* Experience timeline */
+  .xp { position: relative; }
+  .xp::before {
+    content: "";
+    position: absolute;
+    left: 1.32mm;
+    top: 2mm;
+    bottom: 4mm;
+    width: 0.3mm;
+    background: linear-gradient(var(--line2), var(--line2) 86%, transparent);
+  }
+  .job { position: relative; padding-left: 7.2mm; }
+  .job + .job { margin-top: 4.15mm; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: 0.25mm;
+    top: 1.5mm;
+    width: 2.4mm;
+    height: 2.4mm;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 1mm #fff, 0 0 0 1.35mm #c9daf8;
+  }
+  .jhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 5mm; }
+  .job h3 { font-size: 11.6pt; font-weight: 650; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); }
+  .co { margin-top: 0.7mm; font-size: 9.4pt; font-weight: 500; color: var(--blue2); }
+  .co span { font-weight: 400; color: var(--mut); }
+  .period {
+    flex: none;
+    padding: 1mm 2.6mm;
+    border-radius: 1.6mm;
+    background: var(--tint);
+    box-shadow: inset 0 0 0 0.3mm #dbe8fd;
+    color: var(--blue2);
+    font-size: 7.9pt;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 0.3mm;
+  }
+  .js { margin-top: 1.5mm; font-size: 9.1pt; line-height: 1.48; color: var(--mut); }
+  .jb { margin-top: 1.5mm; display: grid; gap: 1mm; }
+  .jb li { position: relative; padding-left: 4.2mm; font-size: 9.2pt; line-height: 1.45; color: var(--body); }
+  .jb li::before {
+    content: "";
+    position: absolute;
+    left: 0.4mm;
+    top: 1.65mm;
+    width: 1.35mm;
+    height: 1.35mm;
+    border-radius: 0.3mm;
+    background: var(--blue);
+    opacity: .85;
+  }
+
+  /* Footer */
+  .foot {
+    flex: none;
+    margin-top: auto;
+    padding: 3mm 11mm;
+    border-top: 0.3mm solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    font-size: 7.6pt;
+    color: var(--mut);
+    white-space: nowrap;
+  }
+  .foot b { font-weight: 600; color: var(--ink); }
+  .foot a { color: var(--blue2); font-weight: 500; }
+  .foot .sep { color: #b8c0cf; margin: 0 1.3mm; }
+  .foot .pg { font-weight: 600; color: var(--ink); letter-spacing: 0.02em; }
+
+  /* ── Page 2 ───────────────────────────────────────────────────── */
+  .mini {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    padding: 4.6mm 11mm;
+    color: #fff;
+    background:
+      radial-gradient(110% 160% at 92% 0%, rgba(75, 139, 255, .5) 0%, rgba(75, 139, 255, 0) 48%),
+      linear-gradient(128deg, #0a1438 0%, #0d1b55 50%, #12388f 100%);
+    overflow: hidden;
+  }
+  .mini .brand { gap: 2.4mm; }
+  .mini .wm { font-size: 11.5pt; }
+  .mini .mmeta { display: flex; align-items: center; gap: 3mm; font-size: 8pt; color: rgba(255, 255, 255, .68); }
+  .mini .mmeta b { font-weight: 600; color: #fff; }
+  .mini .mmeta i { width: 1mm; height: 1mm; border-radius: 50%; background: rgba(255, 255, 255, .4); }
+
+  .pg2 { padding-top: 5mm; }
+
+  /* Selected work */
+  .works { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.3mm solid var(--line); }
+  .prj { padding: 2.8mm 5mm 2.9mm 0; }
+  .prj:nth-child(even) { padding-left: 5mm; padding-right: 0; border-left: 0.3mm solid var(--line); }
+  .prj:nth-child(n + 3) { border-top: 0.3mm solid var(--line); }
+  .prj .kind { font-size: 7.7pt; font-weight: 600; color: var(--blue); letter-spacing: 0.01em; }
+  .prj .kind span { color: var(--mut); font-weight: 500; }
+  .prj h3 { margin-top: 0.8mm; font-size: 11pt; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; }
+  .prj p { margin-top: 1.1mm; font-size: 8.6pt; line-height: 1.45; color: var(--mut); }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.1mm; margin-top: 1.7mm; }
+  .tags span {
+    padding: 0.55mm 1.9mm;
+    border-radius: 1.2mm;
+    background: #f1f6ff;
+    box-shadow: inset 0 0 0 0.3mm #dfeafc;
+    color: #2b4a86;
+    font-size: 7.4pt;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Skills */
+  .skills { border-top: 0.3mm solid var(--line); }
+  .sk { display: grid; grid-template-columns: 29mm 1fr; align-items: start; gap: 4mm; padding: 1.95mm 0; }
+  .sk + .sk { border-top: 0.3mm solid var(--line); }
+  .sk b { font-size: 7.7pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue2); padding-top: 0.5mm; }
+  .sk .tags { margin-top: 0; }
+
+  /* Education */
+  .edu2 { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.3mm solid var(--line); }
+  .edu { padding: 2.6mm 5mm 0 0; }
+  .edu + .edu { padding: 2.6mm 0 0 5mm; border-left: 0.3mm solid var(--line); }
+  .edu .lab { display: flex; align-items: center; gap: 1.8mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--blue); }
+  .edu .lab span { padding: 0.4mm 2mm; border-radius: 1.2mm; background: var(--tint); letter-spacing: 0; text-transform: none; font-size: 7.4pt; color: var(--blue2); }
+  .edu h3 { margin-top: 1.4mm; font-size: 10.2pt; font-weight: 650; line-height: 1.25; letter-spacing: -0.012em; }
+  .edu p { margin-top: 0.8mm; font-size: 8.8pt; line-height: 1.45; color: var(--mut); }
+  .edu p b { color: var(--body); font-weight: 500; }
+
+  /* Languages + availability */
+  .langs { display: flex; flex-wrap: wrap; gap: 2mm 6mm; }
+  .langs li { display: flex; align-items: center; gap: 2.2mm; font-size: 9.2pt; color: var(--body); }
+  .langs b { font-weight: 600; color: var(--ink); }
+  .langs i { width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--blue); }
+  .langs small { color: var(--mut); font-size: 8.6pt; }
+
+  .foot-links { display: inline-flex; align-items: center; }
+  .foot-links a { color: var(--blue2); font-weight: 500; }
+
+  .section + .section { margin-top: 5.4mm; }
+  .pg2 .section + .section { margin-top: 4.2mm; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ PAGE 1 ══════════════════════ -->
+<div class="page">
+  <div class="sheet">
+    <header class="hero">
+      <div class="dots"></div>
+      <div class="topbar">
+        <div class="brand">
+          <svg class="mark" width="10mm" height="10mm" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b8bff"/><stop offset=".55" stop-color="#155cee"/><stop offset="1" stop-color="#0f4fd8"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#bl)"/>
+            <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 46.8V17.6l8.75 14.6 8.75-14.6v29.2" stroke="#fff" stroke-width="6.1"/>
+              <path d="M32.2 32.6h17.3" stroke="#a5f0f3" stroke-width="6.1"/>
+              <path d="M49.5 46.8V17.6" stroke="#fff" stroke-width="6.1"/>
+            </g>
+          </svg>
+          <span class="wm"><b>mehedi</b> <span>hasan</span><i></i></span>
+        </div>
+        <span class="avail"><i></i>Available for freelance projects</span>
+      </div>
+
+      <div class="hmain">
+        <div class="hleft">
+          <h1>Mehedi Hasan</h1>
+          <p class="role">Web Developer &amp; Support Engineer</p>
+          <p class="tag">I build fast websites that stay fast.</p>
+          <ul class="contact">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="M4.5 7.5L12 13l7.5-5.5"/></svg>
+              <a href="mailto:hello@mehedims.com">hello@mehedims.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M21 16.9v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 5.4a1.8 1.8 0 0 1 1.8-2h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9L8.5 10.4a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.6 1.9z"/></svg>
+              <a href="tel:+8801957594446">+880 1957 594446</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><path d="M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+              Khulna, Bangladesh - remote worldwide
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8"/><path d="M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg>
+              <a href="https://mehedims.com">mehedims.com</a>
+            </li>
+          </ul>
+        </div>
+        <div class="hphoto">
+          <span class="disc"><img src="../../public/img/people/mehedi-avatar.webp" alt="Mehedi Hasan"></span>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </div>
+      </div>
+      <i class="sky-line"></i>
+    </header>
+
+    <ul class="stats" aria-label="Key numbers">
+      <li><b>4+</b><span>Years of experience</span></li>
+      <li><b>15+</b><span>Projects delivered</span></li>
+      <li><b>2</b><span>Hosting brands supported</span></li>
+      <li><b>7</b><span>Featured projects</span></li>
+    </ul>
+
+    <div class="pbody">
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Profile</h2><span></span></div>
+        <p class="lead">Web developer and support engineer working where frontend, WordPress and hosting meet. <b>4+ years</b> building fast, reliable websites - and running the servers, DNS and support that keep them fast long after launch.</p>
+      </section>
+
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Experience</h2><span></span></div>
+        <div class="xp">
+          <article class="job">
+            <div class="jhead">
+              <div>
+                <h3>Technical Support Engineer</h3>
+                <p class="co">Zorn Ventures Limited <span>· SatisfyHost &amp; BengalCloud</span></p>
+              </div>
+              <span class="period">May 2026 - Present</span>
+            </div>
+            <p class="js">Supporting the SatisfyHost and BengalCloud brands - helping customers resolve hosting and cloud-service issues through clear, dependable technical guidance.</p>
+            <ul class="jb">
+              <li>Hosting &amp; cloud troubleshooting across VPS and shared hosting platforms</li>
+              <li>Operate AlmaLinux servers, PowerDNS clusters and DNS behind the hosting brands</li>
+              <li>Assist customers with domain, DNS and email deliverability issues</li>
+              <li>Clear, reproducible communication that turns tickets into solutions</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="jhead">
+              <div>
+                <h3>Chief Information Officer</h3>
+                <p class="co">TechZ IT</p>
+              </div>
+              <span class="period">2025</span>
+            </div>
+            <p class="js">Led overall IT strategy, infrastructure management and digital transformation initiatives to improve system performance, security and scalability.</p>
+            <ul class="jb">
+              <li>Oversaw development teams and technology operations</li>
+              <li>Ensured efficient project delivery, cloud integration and alignment with business goals</li>
+              <li>Directed infrastructure upgrades that improved security, uptime and scalability</li>
+              <li>Led digital transformation initiatives across the company’s service lines</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="jhead">
+              <div>
+                <h3>Freelance Web Developer</h3>
+                <p class="co">Independent <span>· Upwork &amp; Fiverr</span></p>
+              </div>
+              <span class="period">2021 - Present</span>
+            </div>
+            <p class="js">Delivering responsive websites, custom interfaces and technical improvements for remote clients worldwide.</p>
+            <ul class="jb">
+              <li>15+ full-stack web applications and sites using Next.js, Laravel and React</li>
+              <li>Architected a comprehensive academic ERP with Python and MySQL</li>
+              <li>Specialised in WordPress speed optimisation and robust VPS management</li>
+              <li>Launched my own products end to end - from Tools.BD network utilities to Laravel SaaS platforms</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span><b>mehedims.com</b><span class="sep">·</span><a href="mailto:hello@mehedims.com">hello@mehedims.com</a></span>
+        <span>Mehedi Hasan<span class="sep">·</span>Web Developer &amp; Support Engineer</span>
+        <span class="pg">Page 1 of 2</span>
+      </footer>
+    </div>
+  </div>
+  <i class="rivet tl"></i><i class="rivet tr"></i><i class="rivet bl"></i><i class="rivet br"></i>
+</div>
+
+<!-- ══════════════════════ PAGE 2 ══════════════════════ -->
+<div class="page">
+  <div class="sheet">
+    <header class="mini">
+      <div class="brand">
+        <svg class="mark" width="7.2mm" height="7.2mm" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="url(#bl)"/>
+          <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 46.8V17.6l8.75 14.6 8.75-14.6v29.2" stroke="#fff" stroke-width="6.1"/>
+            <path d="M32.2 32.6h17.3" stroke="#a5f0f3" stroke-width="6.1"/>
+            <path d="M49.5 46.8V17.6" stroke="#fff" stroke-width="6.1"/>
+          </g>
+        </svg>
+        <span class="wm"><b>mehedi</b> <span>hasan</span><i></i></span>
+      </div>
+      <div class="mmeta">
+        <span><b>Selected work</b>, skills &amp; education</span>
+        <i></i>
+        <span>mehedims.com</span>
+      </div>
+      <i class="sky-line"></i>
+    </header>
+
+    <div class="pbody pg2">
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Selected work</h2><span></span></div>
+        <div class="works">
+          <article class="prj">
+            <p class="kind">Web Platform <span>· 2026</span></p>
+            <h3><a href="https://tools.bd/">Tools.BD</a></h3>
+            <p>Network utilities for DNS, WHOIS, email security and ASN/IP lookups, streamed in one lookup. Go, PostgreSQL, Redis and SSE behind Caddy.</p>
+            <div class="tags"><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>SSE</span><span>Caddy</span></div>
+          </article>
+          <article class="prj">
+            <p class="kind">Full-stack <span>· 2026</span></p>
+            <h3><a href="https://codexsell.com/">CodeXSell</a></h3>
+            <p>GPL WordPress marketplace with 2000+ themes and plugins, membership tiers, download quotas and an auto-updater. Laravel, admin panel included.</p>
+            <div class="tags"><span>Laravel</span><span>PHP</span><span>Memberships</span><span>Admin panel</span></div>
+          </article>
+          <article class="prj">
+            <p class="kind">Full-stack <span>· 2026</span></p>
+            <h3><a href="https://asiabio.link/">AsiaBio Link</a></h3>
+            <p>Fast, reliable URL shortener for developers and marketers, with link analytics and a clean dashboard. Built in Laravel.</p>
+            <div class="tags"><span>Laravel</span><span>URL shortener</span><span>Analytics</span></div>
+          </article>
+          <article class="prj">
+            <p class="kind">Full-stack <span>· 2026</span></p>
+            <h3><a href="https://zeelyrealty.com/">Zeely Realty</a></h3>
+            <p>Buy-and-rent real estate broker platform with listings, broker workflow and search, built as a complete Laravel system.</p>
+            <div class="tags"><span>Laravel</span><span>MySQL</span><span>Listings</span></div>
+          </article>
+          <article class="prj">
+            <p class="kind">WordPress <span>· 2025</span></p>
+            <h3><a href="https://buyapet.co.uk/">BuyAPet UK</a></h3>
+            <p>UK pet classifieds for puppies, kittens and more. Theme updates and speed optimization keep browsing snappy across hundreds of listings.</p>
+            <div class="tags"><span>WordPress</span><span>Speed optimization</span><span>SEO</span></div>
+          </article>
+          <article class="prj">
+            <p class="kind">Performance <span>· 2023</span></p>
+            <h3><a href="https://saajkonna.com/">Saajkonna</a></h3>
+            <p>WooCommerce beauty store with nationwide delivery in Bangladesh, optimized end to end so it loads fast under real traffic.</p>
+            <div class="tags"><span>WordPress</span><span>WooCommerce</span><span>Speed</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Skills &amp; toolbox</h2><span></span></div>
+        <div class="skills">
+          <div class="sk">
+            <b>Frontend</b>
+            <div class="tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Figma</span><span>GitHub</span></div>
+          </div>
+          <div class="sk">
+            <b>Backend &amp; data</b>
+            <div class="tags"><span>Node.js</span><span>Go</span><span>Laravel</span><span>PHP</span><span>Python</span><span>PostgreSQL</span><span>MySQL</span><span>Redis</span></div>
+          </div>
+          <div class="sk">
+            <b>WordPress &amp; CMS</b>
+            <div class="tags"><span>WordPress</span><span>WooCommerce</span><span>LiteSpeed</span><span>Cloudflare</span><span>cPanel</span><span>Ghost</span></div>
+          </div>
+          <div class="sk">
+            <b>Hosting &amp; servers</b>
+            <div class="tags"><span>AlmaLinux (favourite)</span><span>Ubuntu</span><span>Debian</span><span>NGINX</span><span>Caddy</span><span>Docker</span><span>PowerDNS clusters</span><span>CloudPanel</span><span>WHMCS</span><span>DigitalOcean</span><span>Let's Encrypt</span></div>
+          </div>
+          <div class="sk">
+            <b>Support &amp; performance</b>
+            <div class="tags"><span>Core Web Vitals</span><span>Technical support</span><span>DNS</span><span>SPF · DKIM · DMARC</span><span>Migrations</span><span>SEO</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Education &amp; certification</h2><span></span></div>
+        <div class="edu2">
+          <article class="edu">
+            <p class="lab">Degree <span>2023 - 2027 (expected)</span></p>
+            <h3>Diploma in Engineering - Computer Science Technology</h3>
+            <p><b>Mangrove Institute of Science and Technology</b><br>Data structures, web development, databases, operating systems, computer networks, cyber security.</p>
+          </article>
+          <article class="edu">
+            <p class="lab">Certification <span>Result published December 2025</span></p>
+            <h3>Web Design and Development for Freelancing - Level 3</h3>
+            <p><b>National Skills Development Authority (NSDA)</b><br>Client communication, JavaScript development, CSS frameworks and ICT ethics.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-h"><i></i><h2>Languages</h2><span></span></div>
+        <ul class="langs">
+          <li><i></i><b>Bengali</b><small>Native proficiency</small></li>
+          <li><i></i><b>English</b><small>Professional working proficiency</small></li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <span><b>mehedims.com</b><span class="sep">·</span><a href="mailto:hello@mehedims.com">hello@mehedims.com</a></span>
+        <span class="foot-links">
+          <a href="https://github.com/asma019">GitHub</a><span class="sep">·</span>
+          <a href="https://www.linkedin.com/in/mehedims1/">LinkedIn</a><span class="sep">·</span>
+          <a href="https://upwork.com/freelancers/~01f39b319379efc4d6">Upwork</a><span class="sep">·</span>
+          <a href="https://www.fiverr.com/mehedims1">Fiverr</a>
+        </span>
+        <span class="pg">Page 2 of 2</span>
+      </footer>
+    </div>
+  </div>
+  <i class="rivet tl"></i><i class="rivet tr"></i><i class="rivet bl"></i><i class="rivet br"></i>
+</div>
+
+</body>
+</html>

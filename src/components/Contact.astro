@@ -1,0 +1,95 @@
+---
+// Final CTA + contact card. Used on every page. The form POSTs to /api/contact
+// (Node server, Netlify/Vercel functions or the Cloudflare Pages Function) and
+// falls back to a pre-filled mailto: when the site is served without a backend.
+import Icon from "./Icon.astro";
+import Arrow from "./Arrow.astro";
+import { contact, profile, socials, getEmail } from "../data/site";
+import { enc } from "../lib/email";
+
+const emailHex = enc(getEmail());
+const cfg = {
+  sentTitle: contact.sentTitle,
+  sentText: contact.sentText,
+  fallbackTitle: contact.fallbackTitle,
+  fallbackText: contact.fallbackText,
+  subject: contact.subject,
+  greeting: contact.greeting,
+  labels: contact.labels,
+  errors: contact.errors,
+  sending: contact.sending,
+  failed: contact.failed,
+  copied: contact.copied,
+  copyLabel: contact.copyLabel,
+  again: contact.again,
+};
+---
+
+<section class="sec fin ldw" id="contact" data-glow aria-labelledby="contact-title">
+  <div class="ldg">
+    <div class="ldl">
+      <span class="pill">{contact.pill}</span>
+      <h2 id="contact-title">{contact.title}</h2>
+      <p>{contact.sub}</p>
+      <ul>
+        {contact.checks.map((c) => (
+          <li><Icon name="check" />{c}</li>
+        ))}
+      </ul>
+      <div class="ldc">
+        <a href="/#contact" data-mail-link={emailHex}>
+          <Icon name="mail" />
+          <span><small>Email</small><b data-mail>{emailHex}</b></span>
+        </a>
+        <a href={`tel:${profile.phoneHref}`}>
+          <Icon name="phone" />
+          <span><small>Phone</small><b>{profile.phone}</b></span>
+        </a>
+        <div class="ldc-item">
+          <Icon name="pin" />
+          <span><small>Based in</small><b>Khulna, Bangladesh</b></span>
+        </div>
+      </div>
+      <div class="fsoc">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+            <img src={`/soc/${s.icon}-d.svg`} alt="" width="18" height="18" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="ldf" data-lead-form data-endpoint="/api/contact" data-mail-to={emailHex} data-cfg={JSON.stringify(cfg)}>
+      <h3>{contact.formTitle}</h3>
+      <form class="fm" novalidate>
+        <label class="fd">
+          <span>{contact.labels.name}</span>
+          <input name="name" autocomplete="name" placeholder={contact.placeholders.name} />
+          <em class="err" role="alert"></em>
+        </label>
+        <label class="fd">
+          <span>{contact.labels.email}</span>
+          <input name="email" type="email" inputmode="email" autocomplete="email" placeholder={contact.placeholders.email} />
+          <em class="err" role="alert"></em>
+        </label>
+        <label class="fd">
+          <span>{contact.labels.need}</span>
+          <select name="need">
+            <option value="">{contact.placeholders.need}</option>
+            {contact.needs.map((n) => <option value={n}>{n}</option>)}
+          </select>
+          <em class="err" role="alert"></em>
+        </label>
+        <label class="fd">
+          <span>{contact.labels.message}</span>
+          <textarea name="message" rows="4" placeholder={contact.placeholders.message}></textarea>
+          <em class="err" role="alert"></em>
+        </label>
+        <input name="company-url" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+        <button class="b b1" type="submit"><span>Send message</span><Arrow /></button>
+        <em class="err fm-err" role="alert"></em>
+        <p class="fnote">Goes straight to my inbox. Prefer your own email app? Write to <a href="/#contact" data-mail-link={emailHex}><span data-mail>{emailHex}</span></a> directly.</p>
+      </form>
+    </div>
+  </div>
+</section>

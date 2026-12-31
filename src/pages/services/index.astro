@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import Arrow from "../../components/Arrow.astro";
+import Words from "../../components/Words.astro";
+import Contact from "../../components/Contact.astro";
+import { services, servicesIntro, servicesCta } from "../../data/site";
+import { arts } from "../../lib/arts";
+import { parseHl } from "../../lib/text";
+import { collectionPage, breadcrumb, servicesList, SITE_URL } from "../../lib/schema";
+
+const t = parseHl(servicesIntro.title);
+const description =
+  "Services by Mehedi Hasan - frontend, backend, WordPress, performance, hosting, technical support, full product builds and DNS. Eight ways to get a website built and looked after.";
+const canonical = "/services/";
+const jsonLd = [
+  collectionPage({
+    id: `${SITE_URL}/services/#page`,
+    name: "Services - Mehedi Hasan",
+    url: `${SITE_URL}/services/`,
+    description,
+    mainEntity: `${SITE_URL}/services/#list`,
+  }),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+  ]),
+  servicesList(`${SITE_URL}/services/#list`),
+];
+---
+
+<Base
+  title="Services - Web Development, WordPress & Support | Mehedi Hasan"
+  description={description}
+  canonical={canonical}
+  imageAlt="Services by Mehedi Hasan - web development, WordPress, hosting, support and more"
+  active="services"
+  jsonLd={jsonLd}
+>
+  <section class="ph">
+    <canvas class="sky" data-sky aria-hidden="true"></canvas>
+    <div class="pi one">
+      <div>
+        <nav class="cr" aria-label="You are here">
+          <a href="/">Home</a><i>/</i><span aria-current="page">Services</span>
+        </nav>
+        <h1 class="bw">
+          <Words text={t.before} />
+          <span class="hl"><Words text={t.hl} from={t.beforeCount} /></span>{" "}
+          <Words text={t.after} from={t.beforeCount + t.hlCount} />
+        </h1>
+        <p>{servicesIntro.sub}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="w">
+    <section class="g3 no-top" aria-label="Services">
+      {services.map((s) => (
+        <a class="cell rv" href={`/services/${s.id}/`}>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <span class="km">Know more<Arrow /></span>
+          <div class="art" aria-hidden="true" data-art set:html={arts[s.id]} />
+        </a>
+      ))}
+      <div class="cell cta rv" data-glow>
+        <h3>{servicesCta.title}</h3>
+        <p>{servicesCta.text}</p>
+        <a class="b b1" href={servicesCta.cta.href}><span>{servicesCta.cta.label}</span><Arrow /></a>
+      </div>
+    </section>
+
+    <div class="sp"></div>
+    <Contact />
+  </div>
+</Base>
